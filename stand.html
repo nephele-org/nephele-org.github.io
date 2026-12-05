@@ -680,82 +680,94 @@
   @media (prefers-reduced-motion: reduce){@view-transition{navigation:none;}}
 
 
-/* =================== STAND — ajouts =================== */
-:root{--cyan:#22d3ee;--cyan2:#0891b2;--ok:#d8f3e6;--no:#ff8a8a}
-html{scroll-padding-top:72px}
+/* =================== STAND v4 =================== */
+:root{--cyan:#22d3ee;--cyan2:#0891b2;--no:#ff8a8a;--germ:#a3e635;--germ2:#4d7c0f;--hdr:58px}
 body{overflow-x:hidden}
 .wrap{max-width:680px}
-section{padding:64px 0}
+section{padding:56px 0}
+.view{display:none}
+body.v-home #home,body.v-obj #obj{display:block}
+body.v-home{overflow-x:hidden}
 
-/* ---- barre du haut (style backchip) ---- */
-.topbar{position:fixed;z-index:300;top:0;left:0;right:0;height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-.topbar .backchip{position:relative;top:auto;left:auto}
-.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;font-size:12px;letter-spacing:.04em;color:var(--ink);background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.16);transition:border-color .25s var(--ease),color .25s var(--ease)}
-.chip:hover,.chip[aria-expanded="true"]{border-color:var(--ink-bright);color:var(--ink-bright)}
-.chip .chev{width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .35s var(--ease)}
-.chip[aria-expanded="true"] .chev{transform:rotate(-135deg) translateY(-2px)}
-.topbar .brandmini{display:flex;align-items:center;gap:8px;margin:0 auto;font-family:Cambria,Georgia,serif;letter-spacing:.3em;font-size:12px;color:var(--ink-bright)}
-.topbar .brandmini img{width:22px;height:22px;object-fit:contain}
-#qcur{max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .progress{top:auto;bottom:-1px;padding:0}
-/* neige entassée sur la barre */
-.snowcap{position:absolute;left:0;right:0;bottom:-15px;height:20px;pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.snowcap svg{width:100%;height:100%;display:block}
-.chipcap{position:absolute;left:-3px;right:-3px;top:-7px;height:10px;pointer-events:none;transition:opacity .6s}
-.notop .snowcap,.notop .chipcap{opacity:0;transform:translateY(-6px)}
+/* ---------- header ---------- */
+.topbar{position:fixed;z-index:300;top:0;left:0;right:0;height:calc(var(--hdr) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#000;border-bottom:1px solid rgba(255,255,255,.06)}
+.tb-l{justify-self:start}.tb-r{justify-self:end}
+.brandmini{display:flex;align-items:center;gap:9px;font-family:Cambria,Georgia,serif;letter-spacing:.32em;font-size:13px;color:var(--ink-bright);text-decoration:none}
+.brandmini img{width:24px;height:24px;object-fit:contain}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;font-size:12.5px;letter-spacing:.04em;color:var(--ink);background:#000;border:1px solid rgba(255,255,255,.18);text-decoration:none;cursor:pointer;font-family:inherit}
+.chip .ar{width:13px;height:1px;background:currentColor;position:relative}
+.chip .ar::after{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+body.v-home .tb-l .chip{visibility:hidden}
+.qrbtn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);background:#000;cursor:pointer;padding:0}
+.qrbtn svg{width:22px;height:22px}
+.topbar .progress{top:auto;bottom:-1px;padding:0;z-index:2}
+body.v-home .topbar .progress{display:none}
 
-/* ---- menu déroulant ---- */
-.qmenu{position:fixed;z-index:290;left:0;right:0;top:calc(58px + env(safe-area-inset-top));max-height:calc(100svh - 58px - env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(0,0,0,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .4s var(--ease),visibility 0s .3s}
-.qopen .qmenu{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .4s var(--ease)}
-.qmenu .wrap{padding-top:8px;padding-bottom:18px}
+/* neige entassée sous le header (accueil) */
+.drift{position:fixed;z-index:299;left:0;right:0;top:calc(var(--hdr) + env(safe-area-inset-top) - 1px);height:54px;pointer-events:none;display:none}
+body.v-home .drift{display:block}
+.drift svg{display:block;width:100%;height:54px}
+.santa{position:absolute;bottom:20px;height:32px;left:0;transition:transform .45s linear;cursor:pointer;pointer-events:auto}
+.santa img{height:100%;width:auto;display:block}
+.santa .bubble{position:absolute;left:78%;bottom:100%;margin-bottom:6px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--ink-bright);color:#000;font-size:11.5px;padding:5px 9px;border-radius:10px;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
+.santa.talk .bubble{opacity:1;transform:translateX(-50%) scale(1)}
 
-/* ---- sommaire (style m-item du hub) ---- */
-.qlist{list-style:none;margin:0;padding:0}
-.qlist a{display:grid;grid-template-columns:40px 1fr 30px;align-items:center;gap:6px;padding:16px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--ink-bright)}
+/* ---------- accueil ---------- */
+#snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:250;display:none}
+body.v-home #snow{display:block}
+.stationbg{position:fixed;inset:0;z-index:0;display:none;pointer-events:none;background:#000}
+body.v-home .stationbg{display:block}
+.stationbg img{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);height:86vh;width:auto;max-width:none;opacity:.34;filter:grayscale(20%) blur(.4px)}
+.stationbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.15) 0%,rgba(0,0,0,.75) 75%,#000 100%)}
+#home{position:relative;z-index:1;min-height:100svh;padding:calc(var(--hdr) + env(safe-area-inset-top) + 64px) 0 calc(40px + env(safe-area-inset-bottom))}
+.home-h{text-align:center}
+.home-h h1{font-size:clamp(30px,7.5vw,46px);line-height:1.12}
+.home-h p{margin:12px auto 0;color:var(--dim);font-size:14.5px;max-width:34ch}
+.qlist{list-style:none;margin:30px 0 0;padding:0;counter-reset:q}
+.qlist a{display:grid;grid-template-columns:44px 1fr 30px;align-items:center;gap:8px;padding:18px 16px;margin-bottom:8px;border:1px solid rgba(255,255,255,.12);background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-decoration:none;color:var(--ink-bright);transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.qlist a:active{transform:scale(.985);background:rgba(30,30,30,.8)}
+.qlist a:hover{border-color:rgba(255,255,255,.4)}
 .qlist .n{font-size:11px;letter-spacing:.16em;color:var(--dim)}
-.qlist .t{font-family:Cambria,Georgia,serif;font-size:19px;line-height:1.25}
-.qlist .ar{justify-self:end;width:22px;height:1px;background:var(--dim);position:relative;transition:width .35s var(--ease),background .35s}
-.qlist .ar::after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;border-right:1px solid currentColor;border-top:1px solid currentColor;color:var(--dim);transform:translateY(-50%) rotate(45deg)}
-.qlist a:hover .ar,.qlist a:active .ar{width:30px;background:var(--ink-bright)}
-.qlist a.on .t{color:var(--cyan)}
+.qlist .t{font-family:Cambria,Georgia,serif;font-size:clamp(18px,4.6vw,22px);line-height:1.2}
+.qlist .ar{justify-self:end;width:22px;height:1px;background:var(--dim);position:relative}
+.qlist .ar::after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;border-right:1px solid var(--dim);border-top:1px solid var(--dim);transform:translateY(-50%) rotate(45deg)}
+.home-foot{margin-top:26px;text-align:center;font-size:12px;color:var(--dim)}
 
-/* ---- héro de noël ---- */
-.hero{padding-top:calc(58px + env(safe-area-inset-top))}
-.xmas-stage{position:relative}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.santa-lane{position:absolute;left:0;right:0;bottom:0;z-index:4;height:clamp(62px,15vw,112px);overflow:visible}
-.santa-lane::before{content:'';position:absolute;left:0;right:0;bottom:16px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 20%,rgba(255,255,255,.35) 80%,transparent)}
-.santa{position:absolute;bottom:6px;height:88%;left:0;animation:walk 26s linear infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.santa img{height:100%;width:auto;animation:bob 1.1s ease-in-out infinite;transform-origin:70% 100%}
-.santa.jump img{animation:hop .7s var(--ease)}
-.bubble{position:absolute;left:72%;top:-4px;transform:translate(-50%,-100%) scale(.6);opacity:0;background:var(--ink-bright);color:#000;font-size:12px;padding:6px 10px;border-radius:12px;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease)}
-.santa.talk .bubble{opacity:1;transform:translate(-50%,-110%) scale(1)}
-@keyframes walk{from{transform:translateX(-110%)}to{transform:translateX(110vw)}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}
-@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(-4deg)}100%{transform:translateY(0)}}
-.tapme{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-.tapme::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:ping 1.8s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}100%{box-shadow:0 0 0 12px rgba(34,211,238,0)}}
-.hero .qlist{margin-top:28px;text-align:left}
+/* ---------- pages objection ---------- */
+#obj{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
+#obj section.q{display:none;border-bottom:none}
+#obj section.q.cur{display:block}
+.endcta{padding:10px 0 60px}
+.endcta .btn{display:block;width:100%;text-align:center}
+.endcta .next{display:block;margin-top:14px;text-align:center;font-size:13px;color:var(--dim);text-decoration:none}
+.endcta .next b{color:var(--ink-bright);font-weight:400}
 
-/* ---- composants génériques ---- */
-.cyan{color:var(--cyan)!important}
-.fig{position:relative;margin-top:26px;border:1px solid var(--border);background:#050505;overflow:hidden}
+/* ---------- modal QR ---------- */
+.qrm{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.qrm.open{opacity:1;visibility:visible;transition:opacity .3s}
+.qrm .box{background:#fff;padding:22px;text-align:center;color:#000;transform:scale(.94);transition:transform .4s var(--ease);max-width:86vw}
+.qrm.open .box{transform:none}
+.qrm .box svg{width:min(70vw,300px);height:auto;display:block}
+.qrm .box p{margin:12px 0 0;font-size:13px;letter-spacing:.04em}
+.qrm .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:22px;cursor:pointer}
+
+/* ---------- génériques ---------- */
+.fig{position:relative;margin-top:24px;border:1px solid var(--border);background:#050505;overflow:hidden}
 .fig img{width:100%;height:auto;display:block}
 .fig-cap{font-size:12px;color:var(--dim);margin-top:10px}
-.tip{margin-top:14px}
-.panel{margin-top:16px;background:var(--panel);border:1px solid var(--border);padding:20px}
+.tapme{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+.tapme::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}100%{box-shadow:0 0 0 12px rgba(34,211,238,0)}}
 .srcs{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--dim);line-height:1.55}
-.srcs li{margin-bottom:6px}
-.srcs a{color:var(--ink)}
+.srcs li{margin-bottom:6px}.srcs a{color:var(--ink)}
 .kpi{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:22px}
 .kpi .big{font-family:Cambria,Georgia,serif;font-size:clamp(64px,16vw,112px);line-height:.95;color:var(--ink-bright)}
 .kpi .lbl{font-size:13px;letter-spacing:.06em;color:var(--dim);max-width:24ch}
 .seg{display:inline-flex;border:1px solid rgba(255,255,255,.22);margin-top:22px}
-.seg button{font:inherit;font-size:13px;letter-spacing:.04em;color:var(--dim);background:none;border:0;padding:11px 18px;cursor:pointer;transition:background .3s,color .3s}
+.seg button{font:inherit;font-size:13px;color:var(--dim);background:none;border:0;padding:11px 18px;cursor:pointer;transition:background .3s,color .3s}
 .seg button.on{background:var(--ink-bright);color:#000}
 
-/* ---- PRIX ---- */
+/* ---------- PRIX ---------- */
 .pc-row{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 0;border-bottom:1px solid var(--border);color:inherit;cursor:pointer;font:inherit}
 .pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .pc-name{font-size:15px;color:var(--ink-bright)}
@@ -765,68 +777,91 @@ section{padding:64px 0}
 .pc-more{max-height:0;overflow:hidden;font-size:13.5px;color:var(--dim);transition:max-height .5s var(--ease),margin .5s}
 .pc-row.open .pc-more{max-height:120px;margin-top:10px}
 .pc-row.neph .pc-fill{background:linear-gradient(90deg,#9a9a9a,#fff)}
+.pc-row.best{border-bottom:1px solid #3e6b5a}
+.pc-row.best .pc-val{font-size:30px}
 .pc-row.inf .pc-val{font-size:40px;line-height:.8;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.6)}
 .pc-row.inf .pc-fill{background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 14px rgba(34,211,238,.5)}
 .pc-row.inf .pc-track{background:#0b2a30}
 .pc-row.inf.open .pc-val{animation:infpulse 1.6s ease-in-out infinite}
-@keyframes infpulse{50%{text-shadow:0 0 34px rgba(34,211,238,.95);transform:scale(1.06)}}
+@keyframes infpulse{50%{text-shadow:0 0 34px rgba(34,211,238,.95)}}
 
-/* ---- SCIENCE : coupe interactive ---- */
-.hot{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(34,211,238,.0);cursor:pointer;background:none;padding:0}
-.hot::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--cyan);opacity:.0;animation:ring 2.4s ease-out infinite}
+/* ---------- SCIENCE (sale, vert) ---------- */
+.shock{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.shock span{font-family:Cambria,Georgia,serif;font-size:clamp(24px,6.4vw,38px);line-height:1.05;color:var(--germ);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease)}
+.shock.in span{opacity:1;transform:none}
+.shock span:nth-child(2n){color:#fff}
+.germfig{position:relative}
+.germfig .colonies{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
+.germfig.dirty .colonies{opacity:1}
+.colonies i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.95) 0%,rgba(101,163,13,.75) 45%,rgba(77,124,15,0) 72%);mix-blend-mode:screen;animation:grow 3.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scale(.55)}to{transform:scale(1.12)}}
+.hot{position:absolute;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;background:none;border:0;padding:0}
+.hot::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--germ);opacity:0;animation:ring 2.4s ease-out infinite}
 .hot:nth-of-type(2)::after{animation-delay:.4s}.hot:nth-of-type(3)::after{animation-delay:.8s}.hot:nth-of-type(4)::after{animation-delay:1.2s}.hot:nth-of-type(5)::after{animation-delay:1.6s}.hot:nth-of-type(6)::after{animation-delay:2s}
-.hot.on{box-shadow:0 0 0 2px var(--cyan),0 0 24px rgba(34,211,238,.5)}
+.hot.on{box-shadow:0 0 0 2px var(--germ),0 0 26px rgba(163,230,53,.6)}
 @keyframes ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
-.factbox{margin-top:14px;min-height:118px;background:var(--panel);border:1px solid var(--border);padding:18px 20px;transition:border-color .3s}
-.factbox.flash{border-color:var(--cyan)}
-.factbox .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.dirtybtn{margin-top:12px}
+.factbox{margin-top:14px;min-height:118px;background:#0b1104;border:1px solid #2f4a12;padding:18px 20px;transition:border-color .3s}
+.factbox.flash{border-color:var(--germ)}
+.factbox .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--germ)}
 .factbox .v{font-size:15.5px;color:var(--ink-bright);margin-top:8px;line-height:1.5}
 .factbox .s{font-size:12px;color:var(--dim);margin-top:8px}
-/* avant / après */
+.petri{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.petri .dish{border:1px solid var(--border);background:#050505;padding:14px;text-align:center}
+.petri svg{width:100%;height:auto;display:block}
+.petri .cap{font-size:12.5px;color:var(--dim);margin-top:8px}
+.petri .cap b{color:var(--ink-bright);font-weight:400}
 .ba{position:relative;margin-top:22px;aspect-ratio:16/10;border:1px solid var(--border);background:#000;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ba svg{position:absolute;inset:0;width:100%;height:100%}
 .ba .after{clip-path:inset(0 0 0 50%)}
 .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ink-bright);transform:translateX(-1px)}
 .ba .handle::after{content:'‹ ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#000;border:1.5px solid #fff;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
 .ba .lab{position:absolute;top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-bright)}
-.ba .lab.l{left:14px}.ba .lab.r{right:14px}
-.drift{animation:drift 6s ease-in-out infinite}
-@keyframes drift{50%{transform:translate(3px,-4px)}}
+.ba .lab.l{left:14px;color:var(--germ)}.ba .lab.r{right:14px}
+.wig{animation:wig 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{50%{transform:translate(2px,-3px) rotate(8deg)}}
 .twinkle{animation:twk 1.8s ease-in-out infinite}
 @keyframes twk{50%{opacity:.2}}
 .waft{animation:waft 3.2s ease-in-out infinite}
 @keyframes waft{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-18px);opacity:0}}
 
-/* ---- LAVE-LINGE ---- */
+/* ---------- LAVE-LINGE ---------- */
 .parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .part{border:1px solid var(--border);background:var(--panel);padding:14px 10px 12px;text-align:center;transition:border-color .4s,background .4s}
 .part svg{width:100%;height:70px;display:block}
 .part .pn{font-size:13px;color:var(--ink-bright);margin-top:6px}
-.part .st{font-size:12px;margin-top:4px;height:18px;transition:color .4s}
+.part .st{font-size:12px;margin-top:4px;min-height:18px}
 .part.ok{border-color:#3e6b5a}.part.ok .st{color:#9fe3c4}
 .part.no{border-color:#6b3e3e;background:#140c0c}.part.no .st{color:var(--no)}
 .part.no svg{opacity:.35}
-.cmp{margin-top:18px}
-.cmp .spec-row .v b{color:var(--ink-bright)}
+.cmp{margin-top:18px}.cmp .spec-row .v b{color:var(--ink-bright)}
 
-/* ---- DÉGÂTS ---- */
-.ban{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.ban .card{padding:18px}
-.ban .x{font-size:26px;line-height:1;color:var(--no)}
-.ban h3{margin-top:10px}
+/* ---------- MATÉRIAUX (thermo + recherche) ---------- */
 .thermo{margin-top:24px;background:var(--panel);border:1px solid var(--border);padding:20px}
-.thermo-top{display:flex;align-items:baseline;justify-content:space-between}
+.thermo-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .thermo-deg{white-space:nowrap;font-family:Cambria,Georgia,serif;font-size:clamp(40px,11vw,54px);color:var(--ink-bright);line-height:1}
 .thermo-msg{font-size:13.5px;color:var(--ink);max-width:30ch;text-align:right}
 .thermo input[type=range]{width:100%;margin-top:18px;-webkit-appearance:none;appearance:none;height:6px;background:linear-gradient(90deg,#3a6d84 0%,#cfcfcf 45%,#ff8a8a 100%);outline:none}
 .thermo input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 1px #fff}
 .thermo input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #000}
-.ticks{position:relative;height:30px;margin-top:6px;font-size:10.5px;color:var(--dim)}
+.ticks{position:relative;height:44px;margin-top:6px;font-size:10.5px;color:var(--dim)}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap;top:0}
 .ticks span::before{content:'';display:block;width:1px;height:6px;background:var(--dim);margin:0 auto 3px}
-.thermo .helm{display:block;width:120px;height:80px;margin:14px auto 0;transition:transform .5s var(--ease)}
+.thermo .helm{display:block;width:150px;height:auto;margin:10px auto 0;transition:transform .5s var(--ease)}
+.search{position:sticky;top:calc(var(--hdr) + 6px + env(safe-area-inset-top));z-index:5;margin-top:24px;background:#000;padding:6px 0}
+.search input{width:100%;font:inherit;font-size:16px;color:var(--ink-bright);background:var(--panel);border:1px solid #3a3a3a;padding:14px 16px 14px 42px;outline:none;border-radius:0;-webkit-appearance:none}
+.search input:focus{border-color:var(--ink-bright)}
+.search::before{content:'';position:absolute;left:16px;top:50%;width:12px;height:12px;border:1.5px solid var(--dim);border-radius:50%;transform:translateY(-60%)}
+.search::after{content:'';position:absolute;left:28px;top:56%;width:6px;height:1.5px;background:var(--dim);transform:rotate(45deg)}
+.mats{list-style:none;margin:10px 0 0;padding:0}
+.mats li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);animation:tin .35s var(--ease) both}
+.mats .ic{font-size:16px}.mats li.ok .ic{color:#9fe3c4}.mats li.no .ic{color:var(--no)}
+.mats .nm{color:var(--ink-bright);font-size:15px}.mats .ds{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+.mats .tg{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.mats li.no .tg{color:var(--no)}
+.empty{font-size:14px;color:var(--dim);padding:16px 0;display:block!important}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}}
 
-/* ---- ÉCOLOGIE ---- */
+/* ---------- ÉCOLOGIE ---------- */
 .eco-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .eco-card{border:1px solid var(--border);background:var(--panel);padding:16px;text-align:center}
 .eco-card svg{width:100%;height:150px;display:block}
@@ -837,11 +872,11 @@ section{padding:64px 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .calc{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 .calc td,.calc th{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-.calc th{font-weight:600;color:var(--ink-bright);font-size:12px;letter-spacing:.04em}
+.calc th{font-weight:600;color:var(--ink-bright);font-size:12px}
 .calc td.n{text-align:right;white-space:nowrap;color:var(--ink-bright)}
 .calc tr.tot td{border-top:1px solid #555;font-weight:600}
 
-/* ---- SANTÉ ---- */
+/* ---------- SANTÉ ---------- */
 .stepper{margin-top:22px;border:1px solid var(--border);background:#050505}
 .stepper svg{width:100%;height:auto;display:block}
 .step-ui{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-top:1px solid var(--border)}
@@ -851,110 +886,95 @@ section{padding:64px 0}
 .dots{display:flex;gap:6px;justify-content:center;padding:0 0 14px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#333;transition:background .3s}
 .dots i.on{background:var(--cyan)}
-.o3{transition:opacity .6s}
+.lay{transition:opacity .6s}
+.o3m{animation:o3d 3s ease-in-out infinite}
+@keyframes o3d{50%{transform:translate(4px,-5px)}}
 .ingr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .ingr .card{padding:18px}
 .ingr .pct{font-family:Cambria,Georgia,serif;font-size:34px;color:var(--ink-bright)}
+.decay{margin-top:22px}
 
-/* ---- ENFANTS ---- */
-.door-stage{margin-top:22px;border:1px solid var(--border);background:#050505;cursor:pointer;position:relative}
+/* ---------- ENFANTS ---------- */
+.door-stage{margin-top:22px;border:1px solid var(--border);background:#050505;cursor:pointer}
 .door-stage svg{width:100%;height:auto;display:block}
-.door{transition:transform .8s var(--ease);transform-origin:120px 60px;transform-box:view-box}
-.door-stage.closed .door{transform:none}
+.door{transition:transform .8s var(--ease);transform-origin:120px 100px;transform-box:view-box}
 .door-stage:not(.closed) .door{transform:scaleX(.18)}
 .lock,.cyc{opacity:0;transition:opacity .5s .5s}
 .door-stage.closed .lock,.door-stage.closed .cyc{opacity:1}
-.door-hint{position:absolute;left:14px;bottom:12px}
 
-/* ---- MATÉRIAUX ---- */
-.search{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:5;margin-top:20px;background:#000;padding:6px 0}
-.search input{width:100%;font:inherit;font-size:16px;color:var(--ink-bright);background:var(--panel);border:1px solid #3a3a3a;padding:14px 16px 14px 42px;outline:none;border-radius:0;-webkit-appearance:none}
-.search input:focus{border-color:var(--ink-bright)}
-.search::before{content:'';position:absolute;left:16px;top:50%;width:12px;height:12px;border:1.5px solid var(--dim);border-radius:50%;transform:translateY(-60%)}
-.search::after{content:'';position:absolute;left:28px;top:56%;width:6px;height:1.5px;background:var(--dim);transform:rotate(45deg)}
-.mats{list-style:none;margin:10px 0 0;padding:0}
-.mats li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--border);animation:tin .35s var(--ease) both}
-.mats .ic{font-size:16px}
-.mats li.ok .ic{color:#9fe3c4}.mats li.no .ic{color:var(--no)}
-.mats .nm{color:var(--ink-bright);font-size:15px}
-.mats .ds{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
-.mats .tg{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.mats li.no .tg{color:var(--no)}
-.empty{font-size:14px;color:var(--dim);padding:16px 0}
-@keyframes tin{from{opacity:0;transform:translateY(6px)}}
+/* ---------- ÉQUIPEMENT ---------- */
+.equip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.eq{border:1px solid var(--border);background:var(--panel);padding:14px 8px;text-align:center;cursor:pointer;transition:border-color .3s,transform .3s var(--ease)}
+.eq svg{width:100%;height:82px;display:block}
+.eq .pn{font-size:14px;color:var(--ink-bright);margin-top:8px}
+.eq.on{border-color:var(--ink-bright);transform:translateY(-3px)}
+.eqstage{margin-top:14px;border:1px solid var(--border);background:#050505;position:relative}
+.eqstage svg{width:100%;height:auto;display:block}
+.slot{transition:opacity .5s,transform .9s var(--ease)}
+.soon{margin-top:18px;border:1px dashed #3a3a3a;padding:16px 18px;font-size:14px;color:var(--ink)}
+.soon b{color:var(--ink-bright);font-weight:400}
 
-/* ---- ESSAI ---- */
-.words{position:relative;margin-top:22px;height:300px;border:1px solid var(--border);background:#050505;overflow:hidden;cursor:pointer}
-.words span{position:absolute;font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;transition:transform 1.4s var(--ease),opacity 1.2s ease}
-.words.blown span{opacity:0}
-.words .reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:scale(.96);transition:opacity .9s .5s,transform 1s .5s var(--ease);pointer-events:none;padding:20px}
-.words.blown .reveal{opacity:1;transform:none}
-.words .reveal b{font-family:Cambria,Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,46px);color:var(--ink-bright);line-height:1.1}
-.words .reveal small{margin-top:12px;color:var(--dim);font-size:13px}
-.words .hint{position:absolute;left:14px;bottom:12px;z-index:2;transition:opacity .4s}
-.words.blown .hint{opacity:0}
-
-/* ---- bouton flottant ---- */
-.fab{position:fixed;z-index:280;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
-.scrolled .fab{opacity:1;transform:none;pointer-events:auto}
-.fab button{width:48px;height:48px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:20px;cursor:pointer}
-
-@media (min-width:900px){ .wrap{max-width:760px} }
-@media (max-width:600px){ .fab{display:none} }
-@media (max-width:480px){ .topbar .brandmini span{display:none} #qcur{max-width:48vw} }
-@media (max-width:420px){ .parts{gap:6px} .part svg{height:56px} .ban{grid-template-columns:1fr} .eco-card svg{height:120px} }
-@media (prefers-reduced-motion:reduce){ .santa{animation:none;left:30%} .santa img,.hot::after,.spin,.drift,.twinkle,.waft{animation:none!important} }
+@media (max-width:420px){ .parts,.equip{gap:6px} .part svg{height:56px} .eco-card svg{height:120px} .eq svg{height:64px} }
+@media (prefers-reduced-motion:reduce){ .hot::after,.spin,.twinkle,.waft,.wig,.colonies i,.o3m{animation:none!important} }
 </style>
 </head>
-<body class="attop">
+<body class="v-home">
 
-<header class="topbar" id="topbar">
-  <a class="backchip" href="index.html"><span class="ar"></span>Menu<svg class="chipcap" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 C6 2,14 2,20 6 C28 0,38 1,46 5 C54 0,66 1,72 6 C80 1,92 2,100 10 Z" fill="#fff"/></svg></a>
-  <div class="brandmini"><img src="stand-logo.webp" alt=""><span>NEPHELE</span></div>
-  <button class="chip" id="qbtn" aria-expanded="false"><span id="qcur">Vos questions</span><span class="chev"></span><svg class="chipcap" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 C8 3,16 1,24 6 C32 1,42 0,52 5 C60 1,70 2,78 6 C86 2,94 3,100 10 Z" fill="#fff"/></svg></button>
-  <div class="snowcap"><svg viewBox="0 0 1200 20" preserveAspectRatio="none"><path d="M0 0 H1200 V6 C1180 15,1160 9,1140 12 C1110 17,1090 8,1060 11 C1030 18,1000 9,970 13 C940 18,915 7,885 10 C850 16,830 9,800 12 C770 19,745 8,715 11 C680 17,660 9,630 13 C600 18,575 8,545 10 C515 16,490 9,460 12 C430 19,405 8,375 11 C340 17,320 9,290 13 C260 18,235 8,205 10 C175 16,150 9,120 12 C90 19,65 8,35 11 C20 14,10 10,0 12 Z" fill="#fff"/><path d="M0 0 H1200 V6 C1180 15,1160 9,1140 12 C1110 17,1090 8,1060 11 C1030 18,1000 9,970 13 C940 18,915 7,885 10 C850 16,830 9,800 12 C770 19,745 8,715 11 C680 17,660 9,630 13 C600 18,575 8,545 10 C515 16,490 9,460 12 C430 19,405 8,375 11 C340 17,320 9,290 13 C260 18,235 8,205 10 C175 16,150 9,120 12 C90 19,65 8,35 11 C20 14,10 10,0 12 Z" fill="none" stroke="#cfd8dc" stroke-width="1"/></svg></div>
+<header class="topbar">
+  <div class="tb-l"><a class="chip" href="#" id="back"><span class="ar"></span>Retour</a></div>
+  <a class="brandmini" href="#" id="brand"><img src="stand-logo.webp" alt=""><span>NEPHELE</span></a>
+  <div class="tb-r"><button class="qrbtn" id="qrbtn" aria-label="Afficher le QR code"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="16.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="5.5" y="16.5" width="2" height="2" fill="#fff"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg></button></div>
   <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 </header>
-<nav class="qmenu" id="qmenu"><div class="wrap"><ol class="qlist" id="qlistMenu"></ol></div></nav>
 
-<!-- ======================= ACCUEIL (Noël) ======================= -->
-<section class="hero" id="top">
-  <div class="xmas-stage">
-    <canvas id="snow"></canvas>
-    <div class="hero-img-wrap">
-      <img src="stand-hero.webp" alt="Station NEPHELE en fonctionnement">
+<div class="drift" id="drift">
+  <svg viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="0" y="0" width="1200" height="36" fill="#fff"/><g transform="translate(0,20) scale(1,1.4)"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f2f6f9"/><stop offset="1" stop-color="#d9e3ea"/></linearGradient></defs>
+    <path d="M0 0 H1200 V9 C1188 14,1176 17,1160 15 C1142 13,1132 21,1112 20 C1092 19,1086 12,1064 13 C1040 14,1030 23,1006 22 C984 21,978 13,956 14 C932 15,926 22,902 21 C878 20,870 12,846 13 C824 14,818 24,792 23 C768 22,762 13,740 14 C716 15,708 21,684 20 C662 19,654 12,632 13 C608 14,600 22,576 22 C552 22,546 13,522 14 C500 15,492 23,468 22 C444 21,438 12,414 13 C392 14,384 21,360 21 C336 21,330 13,306 14 C284 15,276 23,252 22 C228 21,222 12,198 13 C176 14,168 21,144 21 C120 21,114 13,90 14 C68 15,60 22,36 21 C20 20,10 15,0 15 Z" fill="url(#sg)"/>
+    <g fill="#e9f0f5"><path d="M156 15 l3 8 l3 -8 Z"/><path d="M420 13 l2.5 9 l2.5 -9 Z"/><path d="M640 13 l3 7 l3 -7 Z"/><path d="M890 13 l2.5 10 l2.5 -10 Z"/><path d="M1080 13 l3 8 l3 -8 Z"/></g>
+    <g fill="#fff" opacity=".9"><ellipse cx="300" cy="6" rx="40" ry="3"/><ellipse cx="760" cy="6" rx="60" ry="3"/><ellipse cx="1050" cy="5" rx="35" ry="2.5"/></g></g>
+  </svg>
+  <div class="santa" id="santa"><span class="bubble">Ho ho ho !</span><img src="stand-santa-rouge.webp" alt="Père Noël tirant son traîneau"></div>
+</div>
+
+<canvas id="snow"></canvas>
+<div class="stationbg"><img src="stand-hero.webp" alt=""></div>
+
+<!-- ======================= ACCUEIL ======================= -->
+<main class="view" id="home">
+  <div class="wrap">
+    <div class="home-h">
+      <div class="eyebrow">Station de soin · casques et protections</div>
+      <h1>Une question ?<br>La réponse en 15 secondes.</h1>
+      <p>Touchez un sujet.</p>
     </div>
-    <div class="santa-lane" id="lane">
-      <div class="santa" id="santa"><span class="bubble">Ho ho ho ! Une bombe propre pour Noël</span><img src="stand-santa.webp" alt="Père Noël tirant son traîneau"></div>
-    </div>
+    <ol class="qlist" id="qlist"></ol>
+    <div class="home-foot">NEPHELE · Entreprise française</div>
   </div>
-  <div class="hero-content">
-    <img class="hero-logo" src="stand-logo.webp" alt="NEPHELE">
-    <h1>NEPHELE</h1>
-    <div class="hero-tag">Une question ?<br>La réponse en 15 secondes.</div>
-    <div class="hero-sub">Touchez un sujet. Touchez aussi le Père Noël.</div>
-    <ol class="qlist" id="qlistHero"></ol>
-  </div>
-</section>
+</main>
 
-<div class="wrap">
+<!-- ======================= PAGES ======================= -->
+<main class="view" id="obj"><div class="wrap">
 
-<!-- ======================= 01 PRIX ======================= -->
-<section class="fade" id="prix" data-q>
+<!-- 01 PRIX -->
+<section class="q" id="prix" data-t="Le prix">
   <div class="eyebrow">01 · Le prix</div>
   <h2>Comparez avec ce que vous payez déjà.</h2>
-  <p class="lede">Touchez chaque ligne.</p>
+  <p class="lede">Du plus cher au moins cher. Touchez chaque ligne.</p>
   <div id="priceList"></div>
-  <p class="price-defense" style="margin-top:22px">Un soin NEPHELE coûte <strong>moins qu'un café gourmand</strong>, et protège ce que vous avez de plus précieux. <strong>Avec l'abonnement : 9 € / mois, 10 soins, 0,90 € le soin.</strong></p>
+  <p class="price-defense" style="margin-top:22px">Un soin NEPHELE coûte <strong>moins qu'un lavage en laverie</strong>, et protège ce que vous avez de plus précieux. <strong>Abonnement : 9 € / mois, 10 soins, 0,90 € le soin.</strong></p>
 </section>
 
-<!-- ======================= 02 SCIENCE ======================= -->
-<section class="fade" id="science" data-q>
+<!-- 02 SCIENCE -->
+<section class="q" id="science" data-t="Preuve scientifique">
   <div class="eyebrow">02 · Preuve scientifique</div>
-  <h2>Ce qui vit dans une bombe, d'après la science.</h2>
-  <p class="lede">Touchez une bulle pour voir ce qu'elle contient.</p>
-  <div class="fig" id="coupe">
+  <h2>Votre bombe est un bouillon de culture.</h2>
+  <div class="shock" id="shock"><span>Sueur rance.</span><span>Sébum.</span><span>Staphylocoque doré.</span><span>Champignons.</span><span>Moisissures.</span><span>Poux.</span></div>
+  <p class="lede">Chaleur, humidité, obscurité : la doublure réunit tout ce qu'il faut pour que les microbes se multiplient, séance après séance.</p>
+
+  <div class="fig germfig" id="coupe">
     <img src="stand-coupe.webp" alt="Coupe d'une bombe : sueur, sel, sébum, bactéries, levures, champignons">
+    <div class="colonies" id="colonies"></div>
     <button class="hot" style="left:16.6%;top:22.5%" data-f="0" aria-label="Sueur"></button>
     <button class="hot" style="left:11.6%;top:49.5%" data-f="1" aria-label="Sel"></button>
     <button class="hot" style="left:16.4%;top:77%" data-f="2" aria-label="Sébum"></button>
@@ -962,117 +982,102 @@ section{padding:64px 0}
     <button class="hot" style="left:88.6%;top:49.5%" data-f="4" aria-label="Levures"></button>
     <button class="hot" style="left:83.6%;top:77%" data-f="5" aria-label="Champignons"></button>
   </div>
-  <div class="factbox" id="factbox"><div class="k">Touchez une bulle</div><div class="v">Six choses s'accumulent dans la doublure. Aucune ne se voit.</div></div>
+  <button class="btn dirtybtn" id="dirtybtn" type="button">Voir ce qui vit dedans</button>
+  <div class="factbox" id="factbox"><div class="k">Touchez une bulle</div><div class="v">Six choses s'accumulent dans la doublure. Aucune ne se voit à l'œil nu.</div></div>
 
-  <div class="hero-stat" style="margin-top:42px">
-    <div class="num reveal-pop">392</div>
-    <div class="cap">bactéries et 346 champignons isolés dans 130 casques portés au quotidien<br>(Sapkota et al., Int J Microbiol, 2020)</div>
+  <div class="petri" id="petri">
+    <div class="dish"><svg viewBox="0 0 120 120" id="dishA"><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width=".8" opacity=".5"/><g id="colA"></g></svg><div class="cap">Casque <b>jamais nettoyé</b><br>86,8 % contaminés</div></div>
+    <div class="dish"><svg viewBox="0 0 120 120" id="dishB"><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width=".8" opacity=".5"/><g id="colB"></g></svg><div class="cap">Casque <b>désinfecté</b><br>20 % contaminés</div></div>
   </div>
-  <div class="stat-chart">
-    <div class="stat-row"><div class="stat-label"><span>Casques jamais lavés ni désinfectés : croissance bactérienne</span><span class="v">86,8 %</span></div><div class="stat-track"><div class="stat-fill" data-target="87"></div></div></div>
-    <div class="stat-row"><div class="stat-label"><span>Casques partagés</span><span class="v">79,2 %</span></div><div class="stat-track"><div class="stat-fill" data-target="79"></div></div></div>
-    <div class="stat-row"><div class="stat-label"><span>Casques lavés</span><span class="v">57,1 %</span></div><div class="stat-track"><div class="stat-fill" data-target="57"></div></div></div>
-    <div class="stat-row cyan"><div class="stat-label"><span>Casques désinfectés</span><span class="v">20 %</span></div><div class="stat-track"><div class="stat-fill" data-target="20"></div></div></div>
+  <div class="hero-stat" style="margin-top:34px">
+    <div class="num reveal-pop" style="color:var(--germ)">1 sur 3</div>
+    <div class="cap">des staphylocoques dorés trouvés dans les casques résistait aux antibiotiques (SARM)<br>Sapkota et al., Int J Microbiol, 2020 · 130 casques, 392 bactéries, 346 champignons</div>
   </div>
-  <div class="stat-caption">Même étude : 33,7 % des <i>Staphylococcus aureus</i> trouvés étaient résistants à la méticilline (SARM), 39 % des bactéries multirésistantes.</div>
 
-  <h2 style="margin-top:54px;font-size:24px">Avant · Après</h2>
+  <h2 style="margin-top:46px;font-size:24px">Avant · Après</h2>
   <p class="lede">Glissez le curseur.</p>
   <div class="ba" id="ba">
     <svg viewBox="0 0 400 250" aria-hidden="true">
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M70 185 C66 110,118 62,200 62 C278 62,330 108,334 172 L334 185 Z"/><path d="M334 176 C350 179,366 186,372 194 C360 198,344 196,330 192"/><path d="M70 185 H334"/><path d="M92 185 C92 192,312 192,312 185" stroke-width="1.4"/>
+      <use href="#helmet" x="0" y="0"/>
+      <g fill="#a3e635" stroke="#4d7c0f" stroke-width=".8" opacity=".9">
+        <circle class="wig" cx="140" cy="140" r="6"/><circle class="wig" style="animation-delay:.3s" cx="162" cy="118" r="4"/><circle class="wig" style="animation-delay:.6s" cx="200" cy="130" r="7"/><circle class="wig" cx="236" cy="112" r="5"/><circle class="wig" style="animation-delay:.9s" cx="262" cy="148" r="6"/><circle class="wig" cx="214" cy="160" r="4"/><circle class="wig" style="animation-delay:.4s" cx="118" cy="158" r="4"/><circle class="wig" cx="288" cy="160" r="5"/>
+        <ellipse class="wig" cx="180" cy="152" rx="8" ry="3"/><ellipse class="wig" style="animation-delay:.7s" cx="250" cy="128" rx="7" ry="2.5"/>
       </g>
-      <g class="drift" fill="none" stroke="#fff" stroke-width="1.3">
-        <circle cx="140" cy="140" r="5"/><circle cx="162" cy="118" r="3"/><circle cx="198" cy="132" r="6"/><circle cx="236" cy="112" r="4"/><circle cx="262" cy="148" r="5"/><circle cx="214" cy="160" r="3"/><circle cx="118" cy="160" r="3"/><circle cx="290" cy="166" r="4"/>
-        <path d="M176 152 l8 -3 M252 128 l9 2 M130 120 l6 6"/>
-        <rect x="186" y="98" width="7" height="7"/><rect x="240" y="168" width="6" height="6"/><rect x="150" y="170" width="6" height="6"/>
-      </g>
-      <g fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round">
-        <path class="waft" d="M150 52 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:.8s" d="M200 46 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:1.6s" d="M250 52 c-6 -8 6 -12 0 -20"/>
-      </g>
+      <g fill="none" stroke="#fff" stroke-width="1.2"><rect x="186" y="98" width="7" height="7"/><rect x="240" y="168" width="6" height="6"/><rect x="150" y="170" width="6" height="6"/></g>
+      <g fill="none" stroke="#a3e635" stroke-width="1.4" stroke-linecap="round"><path class="waft" d="M150 52 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:.8s" d="M200 46 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:1.6s" d="M250 52 c-6 -8 6 -12 0 -20"/></g>
     </svg>
     <svg class="after" viewBox="0 0 400 250" aria-hidden="true" style="background:#000">
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M70 185 C66 110,118 62,200 62 C278 62,330 108,334 172 L334 185 Z"/><path d="M334 176 C350 179,366 186,372 194 C360 198,344 196,330 192"/><path d="M70 185 H334"/><path d="M92 185 C92 192,312 192,312 185" stroke-width="1.4"/>
-        <path d="M120 100 C150 80,190 76,226 80" stroke-width="1.2" opacity=".6"/>
-      </g>
-      <g fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round">
-        <path class="twinkle" d="M300 70 v16 M292 78 h16"/><path class="twinkle" style="animation-delay:.6s" d="M110 86 v10 M105 91 h10"/><path class="twinkle" style="animation-delay:1.1s" d="M250 40 v12 M244 46 h12"/>
-      </g>
+      <use href="#helmet" x="0" y="0"/>
+      <g fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"><path class="twinkle" d="M300 70 v16 M292 78 h16"/><path class="twinkle" style="animation-delay:.6s" d="M110 86 v10 M105 91 h10"/><path class="twinkle" style="animation-delay:1.1s" d="M250 40 v12 M244 46 h12"/></g>
     </svg>
     <span class="lab l">Avant</span><span class="lab r">Après</span>
     <div class="handle" id="baH"></div>
   </div>
-  <div class="fig-cap">Illustration. Sueur, sel, sébum et microbes à gauche. Bombe assainie, sèche, sans odeur à droite.</div>
 
-  <h2 style="margin-top:54px;font-size:24px">La réponse NEPHELE, technologie par technologie</h2>
+  <h2 style="margin-top:46px;font-size:24px">La réponse NEPHELE</h2>
   <div class="timeline primary" data-timeline>
     <div class="timeline-track"><div class="timeline-track-fill"></div></div>
-    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">UV-C 254 nm</div><p>Rayonnement germicide : il endommage l'ADN et l'ARN des micro-organismes (dimères de pyrimidine). Limite connue : il n'atteint pas les zones à l'ombre et les pores. D'où l'ozone.</p></div>
-    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Ozone (O₃) gazeux</div><p>Un gaz qui pénètre là où la lumière ne va pas. Étude 2025 : 4,5 ppm pendant 25 min suffisent à éliminer plus de 99,99 % (≥ 4 log) de <i>S. aureus</i>, <i>E. coli</i> et <i>C. albicans</i> sur coton et polyester.</p></div>
-    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Brume ultrasonique</div><p>Une pastille piézoélectrique pulvérise des gouttelettes de quelques microns : elles entrent dans les fibres et dissolvent le sel sans tremper la mousse.</p></div>
-    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Séchage doux 40–45 °C</div><p>L'humidité, terrain des moisissures, s'évapore. La calotte de protection n'est pas exposée à la chaleur qui l'abîme.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">UV-C 254 nm</div><p>Rayonnement germicide : il casse l'ADN et l'ARN des microbes. Il n'atteint pas les zones à l'ombre : d'où l'ozone.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Ozone gazeux</div><p>Un gaz qui va là où la lumière ne va pas. Étude 2025 : 25 minutes à 4,5 ppm éliminent plus de 99,99 % du staphylocoque doré, d'<i>E. coli</i> et de <i>Candida</i> sur coton et polyester.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Brume ultrasonique</div><p>Des gouttelettes de quelques microns entrent dans les fibres et dissolvent le sel, sans tremper la mousse.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Séchage doux 40–45 °C</div><p>L'humidité, terrain des moisissures, s'évapore.</p></div>
   </div>
-
   <button class="detail-toggle" type="button" data-toggle="refs" aria-expanded="false"><span class="detail-toggle-label">Voir les études</span><span class="chevron"></span></button>
   <div class="tech-collapse" id="refs"><div class="tech-inner" style="padding-top:18px">
     <ol class="srcs">
-      <li>Sapkota S. et al. « Microbial Diversity and Antibiotic Susceptibility Pattern of Bacteria Associated with Motorcycle Helmets ». <i>Int J Microbiol</i>, 2020 — 130 casques, 392 bactéries, 346 champignons. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7803264" target="_blank" rel="noopener">Lire</a></li>
-      <li>Ludovici M. et al. « Influence of the sebaceous gland density on the stratum corneum lipidome ». <i>Sci Rep</i>, 2018 — 400 à 900 glandes sébacées/cm² sur le cuir chevelu et le front. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6068117/" target="_blank" rel="noopener">Lire</a></li>
-      <li>Grimshaw S.G. et al. « The diversity and abundance of fungi and bacteria on the healthy and dandruff affected human scalp ». <i>PLoS ONE</i>, 2019 — <i>Malassezia</i> &gt; 86 % des champignons du cuir chevelu. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6919596" target="_blank" rel="noopener">Lire</a></li>
-      <li>Baker L.B. « Sweating Rate and Sweat Sodium Concentration in Athletes ». <i>Sports Med</i>, 2017 — le front parmi les zones qui transpirent le plus et les plus salées. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5371639/" target="_blank" rel="noopener">Lire</a></li>
-      <li>American Academy of Dermatology — l'acné mécanique : chaleur, sueur et frottement des équipements, bombe d'équitation citée. <a href="https://www.aad.org/public/diseases/acne/causes/sports-equipment" target="_blank" rel="noopener">Lire</a></li>
-      <li>CDC — Poux : transmission possible, moins fréquente, par chapeaux et tenues de sport partagés. <a href="https://www.cdc.gov/lice/about/head-lice.html" target="_blank" rel="noopener">Lire</a></li>
-      <li>Veraldi S. et al. « Tinea corporis caused by <i>Trichophyton equinum</i> in a rider ». <i>Infection</i>, 2017 — la teigne du cheval peut passer au cavalier. <a href="https://doi.org/10.1007/s15010-017-1067-3" target="_blank" rel="noopener">Lire</a></li>
-      <li>De Caro F. et al. « Optimizing Textile Disinfection in Hospital-Associated Infections Using Gaseous Ozone ». <i>Pathogens</i>, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12567330/" target="_blank" rel="noopener">Lire</a></li>
-      <li>Hessling M. et al. « The impact of far-UVC radiation (200–230 nm) on pathogens… », <i>GMS Hyg Infect Control</i>, 2021 — mécanisme UV-C, effet d'ombre sur surfaces poreuses. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7894148" target="_blank" rel="noopener">Lire</a></li>
-      <li>Kooij S. et al. « Size distributions of droplets produced by ultrasonic nebulizers ». <i>Sci Rep</i>, 2019 — gouttelettes de 1 à 10 µm selon la fréquence. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6468117" target="_blank" rel="noopener">Lire</a></li>
+      <li>Sapkota S. et al., <i>Int J Microbiol</i>, 2020 — 130 casques, 392 bactéries, 346 champignons, 33,7 % de SARM. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7803264" target="_blank" rel="noopener">Lire</a></li>
+      <li>Ludovici M. et al., <i>Sci Rep</i>, 2018 — 400 à 900 glandes sébacées/cm² sur le cuir chevelu. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6068117/" target="_blank" rel="noopener">Lire</a></li>
+      <li>Grimshaw S.G. et al., <i>PLoS ONE</i>, 2019 — <i>Malassezia</i> &gt; 86 % des champignons du cuir chevelu. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6919596" target="_blank" rel="noopener">Lire</a></li>
+      <li>Baker L.B., <i>Sports Med</i>, 2017 — le front, zone de forte transpiration salée. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5371639/" target="_blank" rel="noopener">Lire</a></li>
+      <li>American Academy of Dermatology — acné mécanique, bombe d'équitation citée. <a href="https://www.aad.org/public/diseases/acne/causes/sports-equipment" target="_blank" rel="noopener">Lire</a></li>
+      <li>CDC — poux : transmission possible par chapeaux et tenues de sport. <a href="https://www.cdc.gov/lice/about/head-lice.html" target="_blank" rel="noopener">Lire</a></li>
+      <li>Veraldi S. et al., <i>Infection</i>, 2017 — teigne du cheval chez un cavalier. <a href="https://doi.org/10.1007/s15010-017-1067-3" target="_blank" rel="noopener">Lire</a></li>
+      <li>De Caro F. et al., <i>Pathogens</i>, 2025 — désinfection des textiles par ozone gazeux. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12567330/" target="_blank" rel="noopener">Lire</a></li>
+      <li>Hessling M. et al., <i>GMS Hyg Infect Control</i>, 2021 — mécanisme UV, effet d'ombre. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7894148" target="_blank" rel="noopener">Lire</a></li>
+      <li>Kooij S. et al., <i>Sci Rep</i>, 2019 — taille des gouttelettes ultrasoniques. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6468117" target="_blank" rel="noopener">Lire</a></li>
     </ol>
-    <div class="method-note"><strong>Méthode.</strong> Ces études portent sur des casques de moto, la peau et des textiles. Elles décrivent un phénomène réel, transposable à la bombe. Elles ne remplacent pas un test en laboratoire de la station NEPHELE elle-même, prévu.</div>
+    <div class="method-note"><strong>Méthode.</strong> Études menées sur des casques de moto, la peau et des textiles : un phénomène réel, transposable à la bombe. Un test en laboratoire de la station NEPHELE elle-même est prévu.</div>
   </div></div>
 </section>
 
-<!-- ======================= 03 LAVE-LINGE ======================= -->
-<section class="fade" id="lavelinge" data-q>
+<!-- 03 LAVE-LINGE -->
+<section class="q" id="lavelinge" data-t="Pourquoi pas la machine à laver ?">
   <div class="eyebrow">03 · Pourquoi pas la machine à laver ?</div>
   <h2>La machine à laver ne prend pas votre bombe. Seulement sa mousse.</h2>
   <p class="lede">Choisissez, et regardez ce qui passe.</p>
   <div class="seg" id="seg"><button data-m="ll">Lave-linge</button><button data-m="np" class="on">NEPHELE</button></div>
   <div class="parts" id="parts">
-    <div class="part" data-p="casque"><svg viewBox="0 0 100 70" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 54 C10 28,28 12,50 12 C72 12,88 27,89 50 V54 Z"/><path d="M89 51 C94 52,98 55,99 58 C95 59,90 58,86 57"/><path d="M12 54 H89"/></svg><div class="pn">Bombe entière</div><div class="st"></div></div>
+    <div class="part" data-p="casque"><svg viewBox="0 0 100 70"><use href="#helmetS"/></svg><div class="pn">Bombe entière</div><div class="st"></div></div>
     <div class="part" data-p="mousse"><svg viewBox="0 0 100 70" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M18 50 C18 30,32 20,50 20 C68 20,82 30,82 50"/><path d="M26 50 C26 36,36 28,50 28 C64 28,74 36,74 50"/><path d="M18 50 H26 M74 50 H82"/><path d="M38 34 v8 M50 30 v8 M62 34 v8" stroke-width="1.2"/></svg><div class="pn">Mousse</div><div class="st"></div></div>
-    <div class="part" data-p="dorsale"><svg viewBox="0 0 100 70" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M34 8 H66 L72 20 V60 C72 64,68 66,64 66 H36 C32 66,28 64,28 60 V20 Z"/><path d="M36 22 H64 M36 34 H64 M36 46 H64" stroke-width="1.2"/><path d="M28 20 L16 26 M72 20 L84 26"/></svg><div class="pn">Dorsale</div><div class="st"></div></div>
+    <div class="part" data-p="dorsale"><svg viewBox="0 0 100 70"><use href="#backS"/></svg><div class="pn">Dorsale</div><div class="st"></div></div>
   </div>
   <div class="spec cmp" id="cmp"></div>
 </section>
 
-<!-- ======================= 04 DÉGÂTS ======================= -->
-<section class="fade" id="degats" data-q>
-  <div class="eyebrow">04 · Dégâts sur le matériel</div>
-  <h2>Deux choses ne passent pas. Le reste ne craint rien.</h2>
-  <div class="ban">
-    <div class="card"><div class="x">✕</div><h3>Tout ce qui est électronique</h3><p>Airbag connecté, capteur, éclairage, oreillette, batterie.</p></div>
-    <div class="card"><div class="x">✕</div><h3>Cuir naturel</h3><p>Pleine fleur, nubuck, daim : la brume et la chaleur le dessèchent.</p></div>
-  </div>
+<!-- 04 MATÉRIAUX -->
+<section class="q" id="materiaux" data-t="Matériaux et dégâts">
+  <div class="eyebrow">04 · Matériaux et dégâts</div>
+  <h2>Votre matière passe-t-elle ? Et la chaleur ?</h2>
   <div class="thermo" id="thermo">
     <div class="thermo-top"><div class="thermo-deg"><span id="tdeg">45</span> °C</div><div class="thermo-msg" id="tmsg"></div></div>
     <input type="range" id="trange" min="20" max="100" value="45" aria-label="Température">
-    <div class="ticks" style="height:44px"><span style="left:31%">NEPHELE 45°</span><span style="left:56%">Été, voiture 65°</span><span style="left:69%;top:18px">EPS ≈ 75°</span></div>
-    <svg class="helm" id="thelm" viewBox="0 0 120 80" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M14 62 C12 32,32 12,60 12 C86 12,104 30,106 56 V62 Z"/><path d="M106 58 C111 59,116 62,117 66 C112 67,106 66,102 65"/><path d="M14 62 H106"/></svg>
+    <div class="ticks"><span style="left:31%">NEPHELE 45°</span><span style="left:56%">Été, voiture 65°</span><span style="left:69%;top:18px">EPS ≈ 75°</span></div>
+    <svg class="helm" id="thelm" viewBox="64 50 296 190"><use href="#helmet"/></svg>
   </div>
-  <p class="tip lede">Faites glisser : NEPHELE reste en bas de l'échelle.</p>
+  <p class="lede">Faites glisser : NEPHELE reste en bas de l'échelle.</p>
+  <div class="search"><input id="msearch" type="search" placeholder="Ex. carbone, cuir, mousse, airbag…" autocomplete="off" enterkeyhint="search"></div>
+  <ul class="mats" id="mats"></ul>
 </section>
 
-<!-- ======================= 05 ÉCOLOGIE ======================= -->
-<section class="fade" id="eco" data-q>
+<!-- 05 ÉCOLOGIE -->
+<section class="q" id="eco" data-t="Écologie">
   <div class="eyebrow">05 · Écologie</div>
   <h2>Un soin NEPHELE émet près de trois fois moins qu'un lave-linge.</h2>
   <div class="kpi"><span class="big reveal-pop">÷ 2,8</span><span class="lbl">de CO₂ par lavage, fabrication et transport inclus</span></div>
   <div class="kpi" style="margin-top:6px"><span class="big reveal-pop" style="font-size:clamp(44px,11vw,76px)">÷ 1 200</span><span class="lbl">d'eau : quelques centilitres au lieu de 60 litres</span></div>
   <div class="eco-duo">
     <div class="eco-card">
-      <svg viewBox="0 0 160 150" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="30" width="80" height="100" rx="4"/><path d="M40 48 H120"/><circle cx="54" cy="39" r="3"/><circle cx="80" cy="88" r="28"/><g class="spin"><path d="M66 88 a14 14 0 0 1 28 0" /><path d="M94 88 a14 14 0 0 1 -28 0" stroke-dasharray="4 6"/></g><path d="M18 22 C18 14,26 6,26 6 C26 6,34 14,34 22 A8 8 0 0 1 18 22 Z"/><path d="M134 40 V18 H146 V40 M128 18 c4 -8 14 -8 16 -14" stroke-width="1.5"/></svg>
+      <svg viewBox="0 0 160 150" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="30" width="80" height="100" rx="4"/><path d="M40 48 H120"/><circle cx="54" cy="39" r="3"/><circle cx="80" cy="88" r="28"/><g class="spin"><path d="M66 88 a14 14 0 0 1 28 0"/><path d="M94 88 a14 14 0 0 1 -28 0" stroke-dasharray="4 6"/></g><path d="M18 22 C18 14,26 6,26 6 C26 6,34 14,34 22 A8 8 0 0 1 18 22 Z"/><path d="M134 40 V18 H146 V40 M128 18 c4 -8 14 -8 16 -14" stroke-width="1.5"/></svg>
       <div class="v"><span data-count="152">0</span> g</div><div class="u">CO₂e par cycle · 60 L d'eau</div>
     </div>
     <div class="eco-card neph">
@@ -1092,301 +1097,327 @@ section{padding:64px 0}
       <tr><td>Bateau Chine → Le Havre, 20 000 km (42,3 gCO₂e/EVP·km, Clean Cargo 2020 ; caisse 0,96 m³ = 2,9 % d'un conteneur)</td><td class="n">24 kg</td></tr>
       <tr><td>Camion usine → port, Le Havre → club (≈ 300 km)</td><td class="n">4 kg</td></tr>
       <tr><td><b>Fabrication + transport ÷ 10 000 soins</b></td><td class="n">51 g</td></tr>
-      <tr><td>Électricité : séchage 155 s + cycle ≈ 0,04 kWh, veille de l'écran 24 h/24 ≈ 0,18 kWh par soin, × 17 gCO₂/kWh (RTE 2025)</td><td class="n">4 g</td></tr>
+      <tr><td>Électricité : cycle ≈ 0,04 kWh + veille de l'écran ≈ 0,18 kWh par soin, × 17 gCO₂/kWh (RTE 2025)</td><td class="n">4 g</td></tr>
       <tr><td>Eau déminéralisée et désinfectant (quelques cL)</td><td class="n">&lt; 1 g</td></tr>
       <tr class="tot"><td>Total par soin</td><td class="n">≈ 55 g</td></tr>
       <tr><th colspan="2" style="padding-top:20px">Lave-linge domestique 7 kg · même méthode</th></tr>
       <tr><td>Fabrication 341 kgCO₂e (ADEME, Impact CO₂) sur 12 ans × 198 cycles = 2 376 cycles</td><td class="n">144 g</td></tr>
-      <tr><td>Électricité : 0,51 kWh par cycle (Selectra, programme éco 40-60) × 17 gCO₂/kWh</td><td class="n">9 g</td></tr>
+      <tr><td>Électricité : 0,51 kWh par cycle (Selectra, éco 40-60) × 17 gCO₂/kWh</td><td class="n">9 g</td></tr>
       <tr><td>Eau (60 L) et lessive : non comptées</td><td class="n">—</td></tr>
       <tr class="tot"><td>Total par cycle</td><td class="n">≈ 152 g</td></tr>
     </table>
-    <div class="method-note"><strong>Hypothèses.</strong> La mousse lavée seule, en cycle dédié. Lavée avec une machine pleine, son impact se partage, mais il faut la démonter, attendre le séchage, et la coque comme la dorsale restent sales. L'électricité française est très bas carbone : le résultat dépend surtout de la fabrication. Les postes électroniques de la station sont des estimations prudentes, à affiner avec le fabricant.</div>
+    <div class="method-note"><strong>Hypothèses.</strong> Mousse lavée seule, en cycle dédié. Lavée avec une machine pleine, son impact se partage, mais il faut la démonter, attendre le séchage, et la coque comme la dorsale restent sales. Les postes électroniques de la station sont des estimations prudentes.</div>
   </div></div>
 </section>
 
-<!-- ======================= 06 SANTÉ ======================= -->
-<section class="fade" id="sante" data-q>
+<!-- 06 SANTÉ -->
+<section class="q" id="sante" data-t="Dégâts sur la santé">
   <div class="eyebrow">06 · Dégâts sur la santé</div>
   <h2>Rien ne reste. Ni sur la bombe, ni dans l'air.</h2>
   <p class="lede">Avancez étape par étape.</p>
   <div class="stepper" id="stepper">
-    <svg viewBox="0 0 400 220" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="110" y="20" width="180" height="170" rx="4"/>
-      <path id="sdoor" d="M290 20 V190" style="transition:transform .7s;transform-origin:290px 105px"/>
-      <path d="M150 150 C148 112,172 92,200 92 C228 92,250 112,252 146 V150 Z"/><path d="M150 150 H252"/>
-      <g id="sO3" class="o3" stroke="#22d3ee" stroke-width="1.4" opacity="0">
-        <circle cx="140" cy="60" r="4"/><circle cx="148" cy="66" r="4"/><circle cx="144" cy="54" r="4"/>
-        <circle cx="250" cy="70" r="4"/><circle cx="258" cy="76" r="4"/><circle cx="254" cy="64" r="4"/>
-        <circle cx="200" cy="50" r="4"/><circle cx="208" cy="56" r="4"/><circle cx="204" cy="44" r="4"/>
-        <circle cx="170" cy="120" r="4"/><circle cx="178" cy="126" r="4"/><circle cx="174" cy="114" r="4"/>
+    <svg viewBox="0 0 400 230" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="96" y="16" width="208" height="196" rx="4"/>
+      <g transform="translate(63,40) scale(.62)"><use href="#helmet"/></g>
+      <rect id="sDoor" x="96" y="16" width="208" height="196" rx="4" fill="#0a0a0a" fill-opacity=".55" style="transition:opacity .7s"/>
+      <g id="sUV" class="lay" opacity="0" stroke="#a78bfa" stroke-width="1.2"><path d="M110 24 L150 80 M200 22 L200 80 M290 24 L250 80"/></g>
+      <g id="sO3" class="lay" opacity="0" stroke="#22d3ee" stroke-width="1.3">
+        <g class="o3m"><circle cx="130" cy="60" r="4"/><circle cx="138" cy="66" r="4"/><circle cx="134" cy="54" r="4"/></g>
+        <g class="o3m" style="animation-delay:.6s"><circle cx="260" cy="70" r="4"/><circle cx="268" cy="76" r="4"/><circle cx="264" cy="64" r="4"/></g>
+        <g class="o3m" style="animation-delay:1.2s"><circle cx="200" cy="44" r="4"/><circle cx="208" cy="50" r="4"/><circle cx="204" cy="38" r="4"/></g>
+        <g class="o3m" style="animation-delay:.3s"><circle cx="170" cy="190" r="4"/><circle cx="178" cy="196" r="4"/><circle cx="174" cy="184" r="4"/></g>
       </g>
-      <g id="sUV" opacity="0" stroke="#a78bfa" stroke-width="1.2"><path d="M120 30 L150 80 M200 28 L200 80 M280 30 L250 80"/></g>
-      <g id="sCat" opacity="0"><rect x="300" y="40" width="40" height="30" rx="3"/><path d="M306 55 h28" stroke-dasharray="3 4"/><path d="M340 55 h30" stroke="#9fe3c4"/><path d="M362 49 l8 6 -8 6" stroke="#9fe3c4"/></g>
-      <g id="sMist" opacity="0" stroke="#fff" stroke-width="1"><path d="M140 160 c10 -12 20 6 30 -6 s20 6 30 -6 20 6 30 -6 20 6 30 -6"/><path d="M135 175 c10 -12 20 6 30 -6 s20 6 30 -6 20 6 30 -6 20 6 30 -6 20 6 30 -6"/></g>
-      <g id="sOk" opacity="0" stroke="#9fe3c4"><circle cx="200" cy="200" r="0"/><path d="M188 120 l8 8 16 -18" stroke-width="3"/></g>
+      <g id="sCat" class="lay" opacity="0">
+        <rect x="310" y="40" width="44" height="34" rx="3"/><path d="M318 50 h28 M318 58 h28 M318 66 h28" stroke-width="1"/>
+        <g stroke="#22d3ee" stroke-width="1.3"><circle cx="292" cy="56" r="4"/><circle cx="300" cy="62" r="4"/><circle cx="296" cy="50" r="4"/></g>
+        <g stroke="#9fe3c4" stroke-width="1.3"><circle cx="366" cy="52" r="4"/><circle cx="374" cy="58" r="4"/><circle cx="382" cy="52" r="4"/><circle cx="390" cy="58" r="4"/></g>
+        <text x="332" y="94" fill="#9fe3c4" stroke="none" font-size="11" text-anchor="middle" font-family="Calibri,sans-serif">O₃ → O₂</text>
+      </g>
+      <g id="sMist" class="lay" opacity="0" stroke="#fff" stroke-width="1"><path d="M120 196 c10 -12 20 6 30 -6 s20 6 30 -6 20 6 30 -6 20 6 30 -6 20 6 30 -6"/><path d="M114 208 c10 -12 20 6 30 -6 s20 6 30 -6 20 6 30 -6 20 6 30 -6 20 6 30 -6 20 6 30 -6"/></g>
+      <g id="sFan" class="lay" opacity="0"><circle cx="70" cy="114" r="18"/><g class="spin"><path d="M70 96 v36 M52 114 h36" stroke-width="1.4"/></g><path d="M40 100 h-20 M40 114 h-26 M40 128 h-20" stroke-width="1.2" stroke-dasharray="4 4"/></g>
+      <g id="sOk" class="lay" opacity="0" stroke="#9fe3c4"><path d="M182 40 l10 10 20 -22" stroke-width="3"/></g>
     </svg>
     <div class="step-ui"><div class="step-txt" id="stxt"></div><button class="step-btn" id="snext" aria-label="Étape suivante">▶</button></div>
     <div class="dots" id="sdots"></div>
   </div>
-  <div class="ingr">
-    <div class="card"><div class="pct">99 %</div><h3>Eau déminéralisée</h3><p>Sans calcaire, sans trace sur la coque.</p></div>
-    <div class="card"><div class="pct">1 %</div><h3>Sanytol Désinfectant du Linge 0 %</h3><p>Sans parfum ajouté. Aucun allergène déclaré sur sa fiche ingrédients.</p></div>
+
+  <h2 style="margin-top:46px;font-size:24px">Que devient l'ozone ?</h2>
+  <p class="lede">L'ozone (O₃) est une molécule instable : un oxygène « en trop », qu'elle cède à tout ce qu'elle touche. C'est ce qui détruit les microbes, et c'est aussi pour ça qu'il ne dure pas.</p>
+  <div class="stat-chart decay">
+    <div class="stat-row cyan"><div class="stat-label"><span>Pendant l'assainissement</span><span class="v">O₃ actif, cabine fermée</span></div><div class="stat-track"><div class="stat-fill" data-target="100"></div></div></div>
+    <div class="stat-row"><div class="stat-label"><span>Passage dans le catalyseur</span><span class="v">O₃ → O₂ (oxygène)</span></div><div class="stat-track"><div class="stat-fill" data-target="35"></div></div></div>
+    <div class="stat-row"><div class="stat-label"><span>Extraction de l'air, puis ouverture</span><span class="v">≈ 0</span></div><div class="stat-track"><div class="stat-fill" data-target="2"></div></div></div>
   </div>
-  <p class="price-defense" style="margin-top:18px">Pas de rinçage nécessaire : la brume est si fine qu'elle sèche dans le cycle. <strong>Vous récupérez une bombe propre, sèche, prête à porter.</strong></p>
+  <div class="stat-caption">Il ne laisse pas de résidu : en se dégradant, l'ozone redevient de l'oxygène, celui que vous respirez. Dans l'étude de 2025 sur l'ozone en cabine, l'air mesuré autour de la machine restait sous la limite d'exposition professionnelle (0,1 ppm).</div>
+
+  <h2 style="margin-top:46px;font-size:24px">Ce qu'il y a dans la brume</h2>
+  <div class="ingr">
+    <div class="card"><div class="pct">99 %</div><h3>Eau déminéralisée</h3><p>Sans calcaire : aucune trace sur la coque, aucun dépôt dans la mousse.</p></div>
+    <div class="card"><div class="pct">1 %</div><h3>Sanytol Désinfectant du Linge 0 %</h3><p>Le désinfectant textile vendu en supermarché pour le linge, version sans parfum.</p></div>
+  </div>
+  <div class="spec" style="margin-top:14px">
+    <div class="spec-row"><div class="k">Actifs</div><div class="v">Deux ammoniums quaternaires (chlorure de didécyldiméthylammonium, chlorure de benzalkonium) : ils percent la membrane des bactéries.</div></div>
+    <div class="spec-row"><div class="k">Sans</div><div class="v">Sans javel, sans parfum ajouté, aucun allergène déclaré sur sa fiche ingrédients.</div></div>
+    <div class="spec-row"><div class="k">Pourquoi 1 %</div><div class="v">Assez pour assainir, assez peu pour sécher en quelques minutes sans rinçage.</div></div>
+  </div>
 </section>
 
-<!-- ======================= 07 ENFANTS ======================= -->
-<section class="fade" id="enfants" data-q>
+<!-- 07 ENFANTS -->
+<section class="q" id="enfants" data-t="Sécurité des enfants">
   <div class="eyebrow">07 · Sécurité des enfants</div>
   <h2>Tout se passe porte fermée.</h2>
   <div class="door-stage" id="door">
-    <svg viewBox="0 0 400 200" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="120" y="20" width="160" height="160" rx="4"/>
-      <path d="M160 130 C158 98,178 82,200 82 C222 82,240 98,242 126 V130 Z"/><path d="M160 130 H242"/>
-      <g class="door"><rect x="120" y="20" width="160" height="160" rx="4" fill="#0a0a0a"/><path d="M130 30 H270 V170 H130 Z" stroke-width="1" opacity=".5"/><path d="M262 92 v16" stroke-width="3"/></g>
-      <g class="lock"><rect x="184" y="92" width="32" height="26" rx="3" fill="#000"/><path d="M190 92 v-8 a10 10 0 0 1 20 0 v8"/><circle cx="200" cy="105" r="3" fill="#22d3ee" stroke="#22d3ee"/></g>
-      <g class="cyc" stroke="#22d3ee" stroke-width="1.5"><path d="M300 60 a40 40 0 0 1 0 80" stroke-dasharray="6 6"/><path d="M100 60 a40 40 0 0 0 0 80" stroke-dasharray="6 6"/></g>
+    <svg viewBox="0 0 400 210" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="120" y="20" width="160" height="170" rx="4"/>
+      <g transform="translate(95,42) scale(.5)"><use href="#helmet"/></g>
+      <g class="door"><rect x="120" y="20" width="160" height="170" rx="4" fill="#0a0a0a"/><path d="M130 30 H270 V180 H130 Z" stroke-width="1" opacity=".5"/><path d="M262 96 v18" stroke-width="3"/></g>
+      <g class="lock"><rect x="184" y="96" width="32" height="26" rx="3" fill="#000"/><path d="M190 96 v-8 a10 10 0 0 1 20 0 v8"/><circle cx="200" cy="109" r="3" fill="#22d3ee" stroke="#22d3ee"/></g>
+      <g class="cyc" stroke="#22d3ee" stroke-width="1.5"><path d="M300 64 a40 40 0 0 1 0 80" stroke-dasharray="6 6"/><path d="M100 64 a40 40 0 0 0 0 80" stroke-dasharray="6 6"/></g>
     </svg>
-    <span class="tapme door-hint">Touchez la porte</span>
   </div>
+  <div class="tapme" id="doorHint">Touchez la porte</div>
   <div class="cards" style="margin-top:16px">
     <div class="card"><h3>Cabine fermée du début à la fin</h3><p>UV-C et ozone restent confinés dans la cabine.</p></div>
     <div class="card"><h3>Ozone détruit avant l'ouverture</h3><p>Un catalyseur sur chaque extracteur, puis une phase d'extraction.</p></div>
-    <div class="card"><h3>Rien à manipuler</h3><p>On pose la bombe, on paie sans contact, on la récupère.</p></div>
+    <div class="card"><h3>Rien à manipuler</h3><p>On pose, on paie sans contact, on récupère.</p></div>
   </div>
 </section>
 
-<!-- ======================= 08 MATÉRIAUX ======================= -->
-<section class="fade" id="materiaux" data-q>
-  <div class="eyebrow">08 · Matériaux acceptés</div>
-  <h2>Cherchez votre matière.</h2>
-  <div class="search"><input id="msearch" type="search" placeholder="Ex. carbone, cuir, mousse, airbag…" autocomplete="off" enterkeyhint="search"></div>
-  <ul class="mats" id="mats"></ul>
-</section>
-
-<!-- ======================= 09 DÉJÀ PROPRE ======================= -->
-<section class="fade" id="propre" data-q>
-  <div class="eyebrow">09 · Mon matériel est déjà propre</div>
-  <h2>Un essai gratuit vaut mieux que 1&nbsp;000 mots.</h2>
-  <div class="words" id="words">
-    <span class="tapme hint">Touchez</span>
-    <div class="reveal"><b>Essayez.<br>C'est offert.</b><small>Posez votre bombe. 5 minutes 50. Jugez vous-même.</small></div>
+<!-- 08 ÉQUIPEMENT -->
+<section class="q" id="equipement" data-t="Quel équipement ?">
+  <div class="eyebrow">08 · Quel équipement ?</div>
+  <h2>Bombe, gants, dorsale.</h2>
+  <p class="lede">Touchez un équipement pour le déposer dans la station.</p>
+  <div class="equip" id="equip">
+    <div class="eq" data-e="bombe"><svg viewBox="0 0 100 70"><use href="#helmetS"/></svg><div class="pn">Bombe</div></div>
+    <div class="eq" data-e="gants"><svg viewBox="0 0 100 70"><use href="#gloveS"/></svg><div class="pn">Gants</div></div>
+    <div class="eq" data-e="dorsale"><svg viewBox="0 0 100 70"><use href="#backS"/></svg><div class="pn">Dorsale</div></div>
   </div>
-  <div class="fig" style="margin-top:22px"><img src="stand-ecurie.webp" alt="Le Père Noël dépose une bombe dans la station NEPHELE"></div>
-  <div class="cta-row" style="margin-top:22px"><a class="btn solid" href="abonnement.html">Voir l'abonnement →</a></div>
+  <div class="eqstage">
+    <svg viewBox="0 0 400 240" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="140" y="10" width="120" height="222" rx="5"/>
+      <rect x="152" y="20" width="56" height="70" rx="3"/><rect x="220" y="36" width="24" height="30" rx="2" stroke-width="1.5"/>
+      <rect x="152" y="100" width="96" height="58"/><rect x="152" y="166" width="96" height="58"/>
+      <g class="slot" id="slotTop" opacity="0"><g transform="translate(136,86) scale(.3)"><use href="#helmet"/></g></g>
+      <g class="slot" id="slotGlove" opacity="0"><g transform="translate(156,168) scale(.8)"><use href="#gloveS"/></g></g>
+      <g class="slot" id="slotBack" opacity="0"><g transform="translate(158,166) scale(.85)"><use href="#backS"/></g></g>
+      <text id="eqTxt" x="200" y="-2" fill="#8c8c8c" stroke="none" font-size="11" text-anchor="middle" font-family="Calibri,sans-serif"></text>
+    </svg>
+  </div>
+  <div class="spec" style="margin-top:14px" id="eqSpec"></div>
+  <div class="soon"><b>Pour l'instant : bombe, gants textiles et dorsale.</b> Très bientôt, la station accueillera aussi les cuirs : bottes, mini-chaps, gants en cuir.</div>
 </section>
 
+<div class="endcta">
+  <a class="btn solid" href="abonnement.html">Découvrir l'abonnement →</a>
+  <a class="next" href="#" id="nextq">Question suivante : <b id="nextt"></b> →</a>
 </div>
 
-<footer>
-  <img src="stand-logo.webp" alt="NEPHELE">
-  NEPHELE · © 2026
-  <div class="footer-links"><a href="index.html">Menu</a><span>·</span><a href="legal.html">Informations légales</a></div>
-</footer>
+</div></main>
 
-<div class="fab"><button id="fprev" aria-label="Précédent">‹</button><button id="fnext" aria-label="Suivant">›</button></div>
+<div class="qrm" id="qrm" aria-hidden="true"><button class="x" id="qrx" aria-label="Fermer">×</button><div class="box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h7m-29 1h1m5 0h1m1 0h1m2 0h2m1 0h1m2 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h2m1 0h1m-20 1h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h4m2 0h1m2 0h1m1 0h2m-29 1h2m1 0h3m4 0h1m1 0h2m2 0h1m2 0h6m3 0h1m-27 1h1m3 0h3m2 0h2m4 0h2m1 0h2m1 0h1m2 0h2m-28 1h1m1 0h3m2 0h1m1 0h1m1 0h5m2 0h1m1 0h3m1 0h1m3 0h1m-29 1h1m1 0h1m1 0h3m4 0h1m1 0h2m2 0h1m1 0h1m5 0h2m-26 1h1m1 0h1m4 0h4m1 0h5m1 0h2m1 0h1m3 0h3m-23 1h3m1 0h1m2 0h2m2 0h1m1 0h3m4 0h3m-28 1h5m3 0h1m1 0h2m2 0h1m2 0h4m2 0h1m2 0h1m-28 1h1m1 0h1m1 0h3m4 0h1m2 0h1m5 0h2m2 0h2m1 0h1m-26 1h1m1 0h1m2 0h1m1 0h5m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m3 0h4m2 0h1m1 0h1m2 0h1m1 0h1m5 0h2m1 0h1m-25 1h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h2m1 0h3m4 0h1m-26 1h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h10m-19 1h3m2 0h1m2 0h5m3 0h5m-29 1h7m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h4m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m3 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m-28 1h7m1 0h1m3 0h4m3 0h3m2 0h1m2 0h1"/></svg><p>Scannez pour retrouver ces réponses</p></div></div>
+
+<!-- symboles dessin -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="helmet" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M78 176 C70 118,104 66,170 60 C232 55,284 92,296 148"/>
+      <path d="M296 148 C300 156,301 162,300 168"/>
+      <path d="M300 160 C318 162,340 166,352 174 C346 181,326 182,302 180"/>
+      <path d="M78 176 C120 186,250 188,302 180"/>
+      <path d="M90 170 C130 178,240 180,292 172" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <path d="M170 60 C162 96,160 140,166 184" stroke-width="1.4"/>
+      <path d="M122 82 C134 74,146 70,158 68" stroke-width="1.4"/><path d="M118 98 C130 90,144 86,158 84" stroke-width="1.4"/>
+      <path d="M186 68 C206 68,226 74,240 84" stroke-width="1.4"/><path d="M186 84 C208 84,228 90,244 100" stroke-width="1.4"/>
+      <path d="M118 186 L154 226 L196 226 L232 188" stroke-width="1.8"/>
+      <rect x="166" y="220" width="18" height="12" rx="2" stroke-width="1.6"/>
+      <path d="M154 226 L166 226 M184 226 L196 226" stroke-width="1.8"/>
+    </g>
+    <g id="helmetS" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 52 C10 30,26 14,50 13 C72 12,86 26,88 44"/><path d="M88 44 C93 45,97 47,99 50 C96 52,92 52,88 51"/><path d="M12 52 C30 55,70 55,88 51"/><path d="M50 13 C47 26,47 40,49 54" stroke-width="1.2"/><path d="M28 60 L40 68 H58 L70 60" stroke-width="1.4"/>
+    </g>
+    <g id="backS" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 6 H66 L72 18 V58 C72 63,68 66,63 66 H37 C32 66,28 63,28 58 V18 Z"/><path d="M36 20 H64 M36 32 H64 M36 44 H64 M36 56 H64" stroke-width="1.2"/><path d="M28 18 L16 24 M72 18 L84 24 M28 46 L18 50 M72 46 L82 50" stroke-width="1.5"/>
+    </g>
+    <g id="gloveS" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 66 V40 L30 18 C29 13,36 12,37 17 L41 34 L42 10 C42 5,49 5,49 10 L50 32 L53 8 C53 3,60 3,60 8 L59 32 L64 14 C65 9,72 10,71 15 L66 40 L72 34 C75 30,81 33,78 38 L66 56 V66 Z"/><path d="M34 58 H66" stroke-width="1.4"/>
+    </g>
+  </defs>
+</svg>
 
 <script>
 (function(){
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var body = document.body;
 
 /* ------------------------------------------------------------
-   Sommaire
+   Navigation : accueil <-> pages (hash)
 ------------------------------------------------------------ */
-var Q = $$('[data-q]').map(function(s){ return {id:s.id, t:s.querySelector('.eyebrow').textContent.replace(/^\d+\s·\s/,'')}; });
-function listHTML(){ return Q.map(function(q,i){ return '<li><a href="#'+q.id+'" data-id="'+q.id+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+q.t+'</span><span class="ar"></span></a></li>'; }).join(''); }
-$('#qlistHero').innerHTML = listHTML(); $('#qlistMenu').innerHTML = listHTML();
-var body = document.body, qbtn = $('#qbtn');
-qbtn.addEventListener('click', function(){ var o = body.classList.toggle('qopen'); qbtn.setAttribute('aria-expanded', o); });
-document.addEventListener('click', function(e){ if(e.target.closest('#qmenu a')){ body.classList.remove('qopen'); qbtn.setAttribute('aria-expanded', false); } });
+var SECS = $$('#obj section.q');
+var Q = SECS.map(function(s){ return {id:s.id, t:s.getAttribute('data-t')}; });
+$('#qlist').innerHTML = Q.map(function(q,i){ return '<li><a href="#'+q.id+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+q.t+'</span><span class="ar"></span></a></li>'; }).join('');
+var inited = {};
+function route(){
+  var id = location.hash.slice(1), i = Q.findIndex(function(q){return q.id===id});
+  if(i < 0){ body.className = 'v-home'; window.scrollTo(0,0); return; }
+  body.className = 'v-obj';
+  SECS.forEach(function(s,k){ s.classList.toggle('cur', k===i); });
+  var n = Q[(i+1) % Q.length]; $('#nextt').textContent = n.t; $('#nextq').setAttribute('href','#'+n.id);
+  window.scrollTo(0,0);
+  if(!inited[id] && INIT[id]){ inited[id] = true; INIT[id](); }
+  observe(SECS[i]);
+  onScroll();
+}
+addEventListener('hashchange', route);
+$('#back').addEventListener('click', function(e){ e.preventDefault(); if(history.length > 1 && location.hash) history.back(); else location.hash = ''; });
+$('#brand').addEventListener('click', function(e){ e.preventDefault(); history.pushState('', document.title, location.pathname); route(); });
+
+/* QR */
+var qrm = $('#qrm');
+$('#qrbtn').addEventListener('click', function(){ qrm.classList.add('open'); });
+$('#qrx').addEventListener('click', function(){ qrm.classList.remove('open'); });
+qrm.addEventListener('click', function(e){ if(e.target === qrm) qrm.classList.remove('open'); });
 
 /* ------------------------------------------------------------
-   Socle d'animations (repris du site)
+   Animations d'apparition (socle du site)
 ------------------------------------------------------------ */
 function watch(nodes, cb, th, stagger){
   if(!nodes.length) return;
   if(reduce || !('IntersectionObserver' in window)){ nodes.forEach(function(n){cb(n)}); return; }
-  var o = new IntersectionObserver(function(es){ es.forEach(function(en){ if(!en.isIntersecting) return; var i = nodes.indexOf(en.target); if(stagger) setTimeout(function(){cb(en.target)}, i*stagger); else cb(en.target); o.unobserve(en.target); }); }, {threshold: th||0.12});
+  var o = new IntersectionObserver(function(es){ es.forEach(function(en){ if(!en.isIntersecting) return; var k = nodes.indexOf(en.target); if(stagger) setTimeout(function(){cb(en.target)}, k*stagger); else cb(en.target); o.unobserve(en.target); }); }, {threshold: th||0.12});
   nodes.forEach(function(n){o.observe(n)});
 }
-requestAnimationFrame(function(){ var h=$('.hero-img-wrap'); if(h) h.classList.add('in'); });
-watch($$('.fade'), function(el){ el.classList.add('in') }, 0.08);
-watch($$('.reveal-pop'), function(el){ el.classList.add('in') }, 0.5);
-watch($$('.stat-row'), function(r){ var f=r.querySelector('.stat-fill'); if(f) f.style.width=(f.getAttribute('data-target')||0)+'%'; }, 0.35, 140);
-watch($$('[data-timeline]'), function(tl){ var fill=tl.querySelector('.timeline-track-fill'), items=tl.querySelectorAll('.timeline-item'); items.forEach(function(it,i){ setTimeout(function(){ it.classList.add('on'); if(fill) fill.style.height=((i+1)/items.length*100)+'%'; }, i*220); }); }, 0.3);
-watch($$('[data-count]'), function(el){ var v=+el.getAttribute('data-count'), t0=performance.now(), D=1400; (function f(t){ var p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3); el.textContent=Math.round(v*e); if(p<1) requestAnimationFrame(f); })(t0); }, 0.5);
-
-/* détails repliables */
+function observe(sec){
+  watch($$('.reveal-pop',sec).filter(function(e){return !e.classList.contains('in')}), function(el){ el.classList.add('in') }, 0.5);
+  watch($$('.stat-row',sec), function(r){ var f=r.querySelector('.stat-fill'); if(f) f.style.width=(f.getAttribute('data-target')||0)+'%'; }, 0.35, 160);
+  watch($$('[data-timeline]',sec), function(tl){ var fill=tl.querySelector('.timeline-track-fill'), items=tl.querySelectorAll('.timeline-item'); items.forEach(function(it,k){ setTimeout(function(){ it.classList.add('on'); if(fill) fill.style.height=((k+1)/items.length*100)+'%'; }, k*220); }); }, 0.3);
+  watch($$('[data-count]',sec), function(el){ var v=+el.getAttribute('data-count'), t0=performance.now(), D=1400; (function f(t){ var p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3); el.textContent=Math.round(v*e); if(p<1) requestAnimationFrame(f); })(t0); }, 0.5);
+}
 $$('[data-toggle]').forEach(function(b){ var p=document.getElementById(b.getAttribute('data-toggle')); b.addEventListener('click', function(){ var o=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded', !o); b.classList.toggle('open', !o); p.style.maxHeight = o ? null : (p.scrollHeight+40)+'px'; p.classList.toggle('open', !o); }); });
 
-/* ------------------------------------------------------------
-   Barre : progression, sujet courant, neige, boutons flottants
------------------------------------------------------------- */
-var bar = $('#progressBar'), cur = -1, secs = $$('[data-q]');
-function onScroll(){
-  var h = document.documentElement.scrollHeight - innerHeight, y = scrollY;
-  bar.style.width = (h>0 ? y/h*100 : 0)+'%';
-  body.classList.toggle('notop', y > innerHeight*0.55);
-  body.classList.toggle('scrolled', y > innerHeight*0.7);
-  var c = -1; secs.forEach(function(s,i){ if(s.getBoundingClientRect().top < innerHeight*0.4) c = i; });
-  if(c !== cur){ cur = c; $('#qcur').textContent = c<0 ? 'Vos questions' : Q[c].t; $$('.qlist a').forEach(function(a){ a.classList.toggle('on', c>=0 && a.getAttribute('data-id')===Q[c].id); }); }
-}
-addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
-function go(i){ if(i<0){ scrollTo({top:0,behavior:'smooth'}); return; } secs[Math.min(i,secs.length-1)].scrollIntoView({behavior:'smooth'}); }
-$('#fprev').onclick = function(){ go(cur-1) }; $('#fnext').onclick = function(){ go(cur+1) };
+var bar = $('#progressBar');
+function onScroll(){ var h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h>0 ? scrollY/h*100 : 0)+'%'; }
+addEventListener('scroll', onScroll, {passive:true});
 
 /* ------------------------------------------------------------
-   Neige : gros flocons très légers (accueil uniquement)
+   Accueil : neige plein écran
 ------------------------------------------------------------ */
 (function(){
-  var cv = $('#snow'), ctx = cv.getContext('2d'), stage = cv.parentElement, W, H, dpr, flakes = [], run = true;
-  function size(){ dpr = Math.min(2, devicePixelRatio||1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  function mk(y){ var r = 2 + Math.random()*5.5; return {x:Math.random()*W, y: y===undefined ? -10 : y, r:r, vy:.25+r*.07+Math.random()*.25, ph:Math.random()*6.28, amp:.3+Math.random()*.7, a:.35+Math.random()*.5}; }
-  size(); var N = Math.round(Math.min(90, W/7)); for(var i=0;i<N;i++) flakes.push(mk(Math.random()*H));
+  var cv = $('#snow'), ctx = cv.getContext('2d'), W, H, dpr, flakes = [];
+  function size(){ dpr = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function mk(y){ var r = 2.5 + Math.random()*6; return {x:Math.random()*W, y: y===undefined ? -12 : y, r:r, vy:.22+r*.06+Math.random()*.2, ph:Math.random()*6.28, amp:.3+Math.random()*.7, a:.28+Math.random()*.45}; }
+  size(); var N = Math.round(Math.min(110, W*H/9000)); for(var i=0;i<N;i++) flakes.push(mk(Math.random()*H));
   addEventListener('resize', size);
-  var vis = true; if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ vis = e[0].isIntersecting; }).observe(stage); }
-  var wind = 0; stage.addEventListener('pointermove', function(e){ var r=stage.getBoundingClientRect(); wind = ((e.clientX-r.left)/r.width-.5)*1.6; });
+  var wind = 0; addEventListener('pointermove', function(e){ wind = (e.clientX/innerWidth - .5)*1.4; });
   function draw(t){
-    if(vis){
+    if(body.classList.contains('v-home')){
       ctx.clearRect(0,0,W,H);
-      flakes.forEach(function(f){
-        f.y += reduce ? 0 : f.vy; f.x += (reduce?0:Math.sin(t/1600+f.ph)*f.amp*.35 + wind*f.r*.08);
-        if(f.y > H+10){ var n=mk(); f.x=n.x; f.y=-10; f.r=n.r; f.vy=n.vy; }
-        if(f.x > W+10) f.x=-10; if(f.x < -10) f.x=W+10;
+      for(var k=0;k<flakes.length;k++){ var f = flakes[k];
+        if(!reduce){ f.y += f.vy; f.x += Math.sin(t/1700+f.ph)*f.amp*.35 + wind*f.r*.07; }
+        if(f.y > H+12){ var n=mk(); f.x=n.x; f.y=-12; f.r=n.r; f.vy=n.vy; }
+        if(f.x > W+12) f.x=-12; if(f.x < -12) f.x=W+12;
         var g = ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
-        g.addColorStop(0,'rgba(255,255,255,'+f.a+')'); g.addColorStop(.6,'rgba(255,255,255,'+(f.a*.45)+')'); g.addColorStop(1,'rgba(255,255,255,0)');
+        g.addColorStop(0,'rgba(255,255,255,'+f.a+')'); g.addColorStop(.55,'rgba(255,255,255,'+(f.a*.45)+')'); g.addColorStop(1,'rgba(255,255,255,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill();
-      });
+      }
     }
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 })();
 
-/* Père Noël : on le touche, il saute et parle */
+/* Père Noël : avance pas à pas sur la neige du header */
 (function(){
-  var s = $('#santa'), msgs = ['Ho ho ho ! Une bombe propre pour Noël','Même mon bonnet passe chez NEPHELE','5 min 50, le temps d\'un chocolat chaud','Essai offert aujourd\'hui !'], k = 0, tm;
-  s.addEventListener('click', function(){
-    s.querySelector('.bubble').textContent = msgs[k++ % msgs.length];
-    s.classList.remove('jump'); void s.offsetWidth; s.classList.add('jump','talk');
-    s.style.animationPlayState = 'paused'; clearTimeout(tm);
-    tm = setTimeout(function(){ s.classList.remove('talk'); s.style.animationPlayState = 'running'; }, 2600);
-  });
+  var s = $('#santa'), x = 16, step = 6, msgs = ['Ho ho ho !','Une bombe propre pour Noël','Essai offert aujourd\'hui !','5 min 50, le temps d\'un chocolat'], k = 0, pause = 0;
+  setInterval(function(){
+    if(!body.classList.contains('v-home')) return;
+    if(pause > 0){ pause--; return; }
+    x += step; var w = s.offsetWidth || 104;
+    if(x > innerWidth + 10){ x = -w - 10; s.style.transition = 'none'; s.style.transform = 'translateX('+x+'px)'; void s.offsetWidth; s.style.transition = ''; return; }
+    s.style.transform = 'translateX('+x+'px)';
+  }, 500);
+  s.addEventListener('click', function(){ s.querySelector('.bubble').textContent = msgs[k++ % msgs.length]; s.classList.add('talk'); pause = 5; setTimeout(function(){ s.classList.remove('talk'); }, 2500); });
 })();
 
 /* ------------------------------------------------------------
-   01 PRIX
+   Initialisation par page
 ------------------------------------------------------------ */
-(function(){
+var INIT = {};
+
+INIT.prix = function(){
   var rows = [
-    {n:'Café gourmand', v:11, l:'11 €', m:'Le prix d\'un café gourmand = <b>12 soins NEPHELE</b> en abonnement.'},
-    {n:'Un lavage en laverie automatique', v:5, l:'≈ 5 €', m:'Machine de 7–8 kg, séchage en plus. Et la bombe n\'y entre pas.'},
-    {n:'Un soin NEPHELE, sans abonnement', v:5, l:'5 €', m:'5 minutes 50, sans démontage, payé sans contact.', c:'neph'},
-    {n:'Un soin NEPHELE, abonné', v:0.9, l:'0,90 €', m:'9 € par mois, 10 soins inclus.', c:'neph'},
+    {n:'La santé du cavalier', v:-1, l:'∞', m:'Sous la bombe, il y a votre tête. Ça n\'a pas de prix.', c:'inf'},
     {n:'Votre bombe neuve', v:500, l:'500 €', m:'Soit <b>555 soins</b> NEPHELE en abonnement. Bien entretenue, elle garde son confort plus longtemps.'},
-    {n:'La santé du cavalier', v:-1, l:'∞', m:'Ce qui se trouve sous la bombe, c\'est votre tête. Ça n\'a pas de prix.', c:'inf'}
+    {n:'Café gourmand', v:11, l:'11 €', m:'Le prix d\'un café gourmand = <b>12 soins NEPHELE</b> en abonnement.'},
+    {n:'Un lavage en laverie automatique', v:7, l:'7 €', m:'Séchage en plus. Et la bombe n\'y entre pas.'},
+    {n:'Un soin NEPHELE, sans abonnement', v:5, l:'5 €', m:'5 minutes 50, sans démontage, payé sans contact.', c:'neph'},
+    {n:'Un soin NEPHELE, abonné', v:0.9, l:'0,90 €', m:'9 € par mois, 10 soins inclus. <b>Le meilleur prix.</b>', c:'neph best'}
   ];
   var max = 500;
   $('#priceList').innerHTML = rows.map(function(r,i){ return '<button class="pc-row '+(r.c||'')+'" data-i="'+i+'"><div class="pc-top"><span class="pc-name">'+r.n+'</span><span class="pc-val">'+r.l+'</span></div><div class="pc-track"><div class="pc-fill"></div></div><div class="pc-more">'+r.m+'</div></button>'; }).join('');
-  function w(r){ return r.v<0 ? 100 : Math.max(1.2, Math.sqrt(r.v/max)*100); }
+  function w(r){ return r.v<0 ? 100 : Math.max(1.5, Math.sqrt(r.v/max)*92); }
   var els = $$('.pc-row');
-  watch(els, function(el){ var r = rows[+el.getAttribute('data-i')]; el.querySelector('.pc-fill').style.width = w(r)+'%'; }, 0.4, 180);
+  els.forEach(function(el,k){ setTimeout(function(){ el.querySelector('.pc-fill').style.width = w(rows[k])+'%'; }, 250 + k*180); });
   els.forEach(function(el){ el.addEventListener('click', function(){ var o = el.classList.contains('open'); els.forEach(function(x){x.classList.remove('open')}); if(!o) el.classList.add('open'); var f=el.querySelector('.pc-fill'); f.style.transition='none'; f.style.width='0'; void f.offsetWidth; f.style.transition=''; f.style.width = w(rows[+el.getAttribute('data-i')])+'%'; }); });
-  els[5].classList.add('open');
-})();
+  els[0].classList.add('open');
+};
 
-/* ------------------------------------------------------------
-   02 SCIENCE : bulles + avant/après
------------------------------------------------------------- */
-(function(){
+INIT.science = function(){
+  setTimeout(function(){ $('#shock').classList.add('in'); $$('#shock span').forEach(function(s,k){ s.style.transitionDelay = (k*0.18)+'s'; }); }, 150);
+  /* colonies vertes sur la coupe */
+  var spots = [[16.6,22.5,13],[11.6,49.5,13],[16.4,77,13],[83.6,22.5,13],[88.6,49.5,13],[83.6,77,13],[44,52,7],[52,40,6],[58,62,8],[47,70,6],[62,46,5],[40,38,5],[55,78,6]];
+  var html = ''; spots.forEach(function(p){ for(var j=0;j<(p[2]>10?5:2);j++){ var r = p[2]*(0.35+Math.random()*0.5), dx = (Math.random()-.5)*p[2]*.9, dy = (Math.random()-.5)*p[2]*1.4; html += '<i style="left:'+(p[0]+dx-r/2)+'%;top:'+(p[1]+dy-r*0.89)+'%;width:'+r+'%;aspect-ratio:1;animation-delay:'+(Math.random()*3).toFixed(2)+'s"></i>'; } });
+  $('#colonies').innerHTML = html;
+  var fig = $('#coupe'), btn = $('#dirtybtn');
+  btn.addEventListener('click', function(){ var d = fig.classList.toggle('dirty'); btn.textContent = d ? 'Masquer les microbes' : 'Voir ce qui vit dedans'; });
+  setTimeout(function(){ fig.classList.add('dirty'); btn.textContent = 'Masquer les microbes'; }, 1200);
   var F = [
-    {k:'Sueur', v:'Le front fait partie des zones qui transpirent le plus et dont la sueur est la plus salée. La mousse l\'absorbe à chaque séance.', s:'Baker, Sports Med, 2017'},
-    {k:'Sel', v:'Quand la sueur sèche, le sel reste et cristallise dans les fibres. Il durcit la mousse et irrite la peau.', s:'Baker, Sports Med, 2017'},
-    {k:'Sébum', v:'Le cuir chevelu compte 400 à 900 glandes sébacées par cm², parmi les plus denses du corps. Ce gras ne s\'évapore pas : il s\'accumule.', s:'Ludovici et al., Sci Rep, 2018'},
-    {k:'Bactéries', v:'392 bactéries isolées dans 130 casques. Staphylocoque doré en tête (22,7 %), dont 33,7 % résistants à la méticilline.', s:'Sapkota et al., Int J Microbiol, 2020'},
-    {k:'Levures', v:'Sur le cuir chevelu, les levures Malassezia représentent plus de 86 % des champignons. Elles se nourrissent de sébum.', s:'Grimshaw et al., PLoS ONE, 2019'},
-    {k:'Champignons', v:'346 champignons isolés dans les mêmes casques (Aspergillus en tête). Côté écurie, la teigne du cheval peut passer au cavalier.', s:'Sapkota 2020 · Veraldi et al., Infection, 2017'}
+    {k:'Sueur rance', v:'Le front transpire parmi les plus fort du corps, et sa sueur est l\'une des plus salées. La mousse la boit à chaque séance, puis elle tourne.', s:'Baker, Sports Med, 2017'},
+    {k:'Cristaux de sel', v:'La sueur sèche, le sel reste. Il cristallise dans les fibres, durcit la mousse et irrite le front.', s:'Baker, Sports Med, 2017'},
+    {k:'Sébum', v:'400 à 900 glandes sébacées par cm² sur le cuir chevelu. Ce gras ne s\'évapore jamais : il s\'accumule et nourrit les microbes.', s:'Ludovici et al., Sci Rep, 2018'},
+    {k:'Staphylocoque doré', v:'392 bactéries isolées dans 130 casques. Le staphylocoque doré arrive en tête, et 1 sur 3 résiste aux antibiotiques (SARM).', s:'Sapkota et al., Int J Microbiol, 2020'},
+    {k:'Levures', v:'Les levures Malassezia représentent plus de 86 % des champignons du cuir chevelu. Elles mangent le sébum, et causent pellicules et démangeaisons.', s:'Grimshaw et al., PLoS ONE, 2019'},
+    {k:'Moisissures', v:'346 champignons dans les mêmes casques, moisissures Aspergillus en tête. À l\'écurie, la teigne du cheval peut même passer au cavalier.', s:'Sapkota 2020 · Veraldi et al., Infection, 2017'}
   ];
   var box = $('#factbox'), hots = $$('.hot');
-  hots.forEach(function(h){ h.addEventListener('click', function(){ var f = F[+h.getAttribute('data-f')]; hots.forEach(function(x){x.classList.remove('on')}); h.classList.add('on'); box.innerHTML = '<div class="k">'+f.k+'</div><div class="v">'+f.v+'</div><div class="s">'+f.s+'</div>'; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); setTimeout(function(){box.classList.remove('flash')}, 600); }); });
-
+  hots.forEach(function(h){ h.addEventListener('click', function(){ var f = F[+h.getAttribute('data-f')]; hots.forEach(function(x){x.classList.remove('on')}); h.classList.add('on'); fig.classList.add('dirty'); box.innerHTML = '<div class="k">'+f.k+'</div><div class="v">'+f.v+'</div><div class="s">'+f.s+'</div>'; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); setTimeout(function(){box.classList.remove('flash')}, 600); }); });
+  /* boîtes de Petri qui poussent */
+  function grow(g, n){ var NS='http://www.w3.org/2000/svg', made=0; var iv = setInterval(function(){ if(made>=n){ clearInterval(iv); return; } var a=Math.random()*6.283, rr=Math.sqrt(Math.random())*40, c=document.createElementNS(NS,'circle'); c.setAttribute('cx',60+Math.cos(a)*rr); c.setAttribute('cy',60+Math.sin(a)*rr); c.setAttribute('r',1.5+Math.random()*4.5); c.setAttribute('fill', Math.random()<.75 ? '#a3e635' : '#fefce8'); c.setAttribute('opacity', .55+Math.random()*.4); c.style.transformOrigin='center'; c.style.transformBox='fill-box'; c.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'}); g.appendChild(c); made++; }, 45); }
+  watch([$('#petri')], function(){ grow($('#colA'), 70); grow($('#colB'), 9); }, 0.4);
+  /* avant / après */
   var ba = $('#ba'), after = ba.querySelector('.after'), hd = $('#baH'), drag = false;
   function set(x){ var r = ba.getBoundingClientRect(), p = Math.max(0, Math.min(1, (x - r.left)/r.width)); after.style.clipPath = 'inset(0 0 0 '+(p*100)+'%)'; hd.style.left = (p*100)+'%'; }
   ba.addEventListener('pointerdown', function(e){ drag = true; ba.setPointerCapture(e.pointerId); set(e.clientX); });
   ba.addEventListener('pointermove', function(e){ if(drag) set(e.clientX); });
-  ba.addEventListener('pointerup', function(){ drag = false; });
-  ba.addEventListener('pointercancel', function(){ drag = false; });
-  /* petite démo automatique à l'arrivée */
-  watch([ba], function(){ if(reduce) return; var t0 = performance.now(); (function a(t){ var p = (t-t0)/2200; if(p>1){ set(ba.getBoundingClientRect().left + ba.clientWidth*.5); return; } var r = ba.getBoundingClientRect(); set(r.left + r.width*(.5 + .32*Math.sin(p*Math.PI*2))); requestAnimationFrame(a); })(t0); }, 0.6);
-})();
+  ba.addEventListener('pointerup', function(){ drag = false; }); ba.addEventListener('pointercancel', function(){ drag = false; });
+  watch([ba], function(){ if(reduce) return; var t0 = performance.now(); (function a(t){ var p = (t-t0)/2200, r = ba.getBoundingClientRect(); if(p>1){ set(r.left + r.width*.5); return; } set(r.left + r.width*(.5 + .32*Math.sin(p*Math.PI*2))); requestAnimationFrame(a); })(t0); }, 0.6);
+};
 
-/* ------------------------------------------------------------
-   03 LAVE-LINGE
------------------------------------------------------------- */
-(function(){
+INIT.lavelinge = function(){
   var M = {
     ll:{casque:['no','Impossible'], mousse:['ok','Si amovible'], dorsale:['no','Interdit'],
-        rows:[['Ce qui passe','La mousse seulement, à démonter'],['Durée','≈ 1 h de lavage + 24 h de séchage'],['Prix','≈ 5 € en laverie, séchage en plus'],['Coque et calotte','Jamais lavées']]},
-    np:{casque:['ok','Entière'], mousse:['ok','Sans démontage'], dorsale:['ok','Compartiment dédié'],
+        rows:[['Ce qui passe','La mousse seulement, à démonter'],['Durée','≈ 1 h de lavage + 24 h de séchage'],['Prix','≈ 7 € en laverie, séchage en plus'],['Coque et calotte','Jamais lavées']]},
+    np:{casque:['ok','Entière'], mousse:['ok','Sans démontage'], dorsale:['ok','Acceptée'],
         rows:[['Ce qui passe','<b>La bombe entière et la dorsale</b>'],['Durée','<b>5 min 50</b>, sèche en sortie'],['Prix','<b>0,90 €</b> abonné · 5 € sans abonnement'],['Coque et calotte','<b>Assainies</b> à chaque soin']]}
   };
   function show(m){
     $$('#seg button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m')===m); });
-    $$('#parts .part').forEach(function(p,i){ var s = M[m][p.getAttribute('data-p')]; p.classList.remove('ok','no'); setTimeout(function(){ p.classList.add(s[0]); p.querySelector('.st').textContent = (s[0]==='ok'?'✓ ':'✕ ')+s[1]; }, i*120); });
+    $$('#parts .part').forEach(function(p,k){ var s = M[m][p.getAttribute('data-p')]; p.classList.remove('ok','no'); setTimeout(function(){ p.classList.add(s[0]); p.querySelector('.st').textContent = (s[0]==='ok'?'✓ ':'✕ ')+s[1]; }, k*120); });
     $('#cmp').innerHTML = M[m].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
   }
   $$('#seg button').forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-m')); }); });
-  show('ll'); watch([$('#parts')], function(){ setTimeout(function(){ show('np') }, 1600); }, 0.6);
-})();
+  show('ll'); setTimeout(function(){ show('np') }, 1800);
+};
 
-/* ------------------------------------------------------------
-   04 DÉGÂTS : thermomètre
------------------------------------------------------------- */
-(function(){
+INIT.materiaux = function(){
   var r = $('#trange'), d = $('#tdeg'), m = $('#tmsg'), h = $('#thelm');
   function up(){ var v = +r.value; d.textContent = v;
-    var msg = v<=45 ? 'Zone NEPHELE : séchage doux, la calotte ne bouge pas.' : v<65 ? 'Au-dessus de NEPHELE : la station ne monte jamais ici.' : v<75 ? 'Une plage arrière en plein été. Évitez d\'y laisser votre bombe.' : 'Le polystyrène de la calotte se déforme. C\'est pour ça que NEPHELE plafonne à 45 °C.';
-    m.textContent = msg; d.parentElement.style.color = v<=45 ? '#fff' : v<75 ? '#ffd27a' : '#ff8a8a';
-    var k = Math.max(0, v-75)/25; h.style.transform = 'scale('+(1+k*.12)+','+(1-k*.25)+') skewX('+(-k*8)+'deg)'; h.style.stroke = v>=75 ? '#ff8a8a' : '#fff'; }
+    m.textContent = v<=45 ? 'Zone NEPHELE : séchage doux, la calotte ne bouge pas.' : v<65 ? 'Au-dessus de NEPHELE : la station ne monte jamais ici.' : v<75 ? 'Une voiture en plein été. Évitez d\'y laisser votre bombe.' : 'Le polystyrène de la calotte se déforme. C\'est pour ça que NEPHELE plafonne à 45 °C.';
+    d.parentElement.style.color = v<=45 ? '#fff' : v<75 ? '#ffd27a' : '#ff8a8a';
+    var k = Math.max(0, v-75)/25; h.style.transform = 'scale('+(1+k*.12)+','+(1-k*.25)+') skewX('+(-k*8)+'deg)'; h.style.filter = v>=75 ? 'drop-shadow(0 0 0 #ff8a8a) sepia(1) saturate(6) hue-rotate(-40deg)' : 'none'; }
   r.addEventListener('input', up); up();
-})();
-
-/* ------------------------------------------------------------
-   06 SANTÉ : étapes
------------------------------------------------------------- */
-(function(){
-  var S = [
-    ['Vous posez la bombe, la porte se ferme.','Rien ne démarre avant.'],
-    ['UV-C et ozone assainissent la cabine.','L\'ozone atteint les fibres que la lumière ne touche pas.'],
-    ['Le catalyseur détruit l\'ozone.','Il ressort en oxygène, avant toute ouverture.'],
-    ['Brume d\'eau déminéralisée et de désinfectant.','Sans parfum ajouté, sans rinçage.'],
-    ['Séchage doux, extraction, la porte s\'ouvre.','La bombe est sèche. L\'air de la cabine a été renouvelé.']
-  ];
-  var i = 0, t = $('#stxt'), dots = $('#sdots'); dots.innerHTML = S.map(function(){return '<i></i>'}).join('');
-  function op(id,v){ $('#'+id).setAttribute('opacity', v); }
-  function show(){
-    t.innerHTML = S[i][0]+'<small>'+S[i][1]+'</small>';
-    $$('i',dots).forEach(function(d,k){ d.classList.toggle('on', k<=i); });
-    op('sO3', i===1 ? 1 : (i===2 ? .25 : 0)); op('sUV', i===1 ? 1 : 0); op('sCat', i===2 ? 1 : 0); op('sMist', i===3 ? 1 : 0); op('sOk', i===4 ? 1 : 0);
-    $('#sdoor').style.transform = i===4 ? 'scaleX(1) translateX(40px)' : 'none';
-    $('#snext').textContent = i===S.length-1 ? '↺' : '▶';
-  }
-  $('#snext').addEventListener('click', function(){ i = (i+1) % S.length; show(); });
-  show();
-})();
-
-/* ------------------------------------------------------------
-   07 ENFANTS : porte
------------------------------------------------------------- */
-(function(){ var d = $('#door'); d.addEventListener('click', function(){ d.classList.toggle('closed'); d.querySelector('.door-hint').textContent = d.classList.contains('closed') ? 'Verrouillé · le soin peut démarrer' : 'Touchez la porte'; }); })();
-
-/* ------------------------------------------------------------
-   08 MATÉRIAUX : recherche
------------------------------------------------------------- */
-(function(){
   var MATS = [
     ['ok','ABS','Coque rigide la plus courante','abs plastique coque'],
     ['ok','Polycarbonate','Coque injectée, visière','pc polycarbonate coque visiere'],
@@ -1397,21 +1428,21 @@ $('#fprev').onclick = function(){ go(cur-1) }; $('#fnext').onclick = function(){
     ['ok','Polypropylène expansé (EPP)','Calotte multi-impacts','epp polypropylene calotte'],
     ['ok','Mousse polyuréthane','Rembourrage, doublure','mousse polyurethane pu rembourrage'],
     ['ok','Mousse à mémoire de forme','Confort, tour de tête','mousse memoire forme'],
-    ['ok','Mousses de dorsale et protections','Compartiment protections','dorsale protection gilet mousse nitrile pvc'],
-    ['ok','Polyester, polyamide (nylon)','Doublures, sangles, jugulaire','polyester nylon polyamide sangle jugulaire doublure'],
+    ['ok','Mousses de dorsale et protections','Gilets, dorsales','dorsale protection gilet mousse nitrile pvc'],
+    ['ok','Polyester, polyamide (nylon)','Doublures, sangles, jugulaire, gants textiles','polyester nylon polyamide sangle jugulaire doublure gant'],
     ['ok','Tissus techniques respirants','Doublures anti-transpiration','coolmax dry tissu technique respirant'],
     ['ok','Filet 3D (mesh)','Aération de la doublure','mesh filet 3d aeration'],
-    ['ok','Élasthanne (lycra)','Doublures ajustées','lycra elasthanne'],
+    ['ok','Élasthanne (lycra)','Doublures ajustées, gants','lycra elasthanne gant'],
     ['ok','Coton, viscose, bambou','Doublures textiles','coton viscose bambou'],
     ['ok','Microfibre et suédine synthétique','Finition type « daim » synthétique','alcantara suedine microfibre synthetique daim'],
     ['ok','Cuir synthétique','Finition simili','simili cuir synthetique pu'],
     ['ok','Velours synthétique','Finition velours','velours'],
-    ['ok','Gel, silicone','Coussinets de confort','gel silicone'],
+    ['ok','Gel, silicone','Coussinets, grip des gants','gel silicone grip'],
     ['ok','Peinture et vernis mats ou brillants','Finitions de coque','peinture vernis mat brillant laque'],
     ['ok','Strass et cristaux collés','Décorations','strass cristal bijou deco'],
-    ['ok','Boucles, aimants, molettes','Fermetures et réglages','boucle aimant fidlock molette reglage metal'],
-    ['no','Cuir naturel','Pleine fleur : la brume et la chaleur le dessèchent','cuir naturel pleine fleur vachette'],
-    ['no','Daim et nubuck naturels','Cuirs naturels, même interdiction','daim nubuck naturel'],
+    ['ok','Boucles, aimants, molettes','Fermetures et réglages','boucle aimant molette reglage metal'],
+    ['no','Cuir naturel','Pour l\'instant : la brume et la chaleur le dessèchent. Bientôt accepté.','cuir naturel pleine fleur vachette'],
+    ['no','Daim et nubuck naturels','Cuirs naturels : bientôt acceptés','daim nubuck naturel'],
     ['no','Airbag électronique','Tout élément électronique est exclu','airbag electronique gonflable'],
     ['no','Capteurs, éclairage, LED','Électronique embarquée','capteur led eclairage lumiere connecte'],
     ['no','Oreillettes, Bluetooth, caméra','Électronique embarquée','bluetooth oreillette intercom camera audio'],
@@ -1419,29 +1450,57 @@ $('#fprev').onclick = function(){ go(cur-1) }; $('#fnext').onclick = function(){
   ];
   var ul = $('#mats'), inp = $('#msearch');
   function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  function render(q){
-    q = norm(q.trim());
-    var list = MATS.filter(function(m){ return !q || norm(m[1]+' '+m[2]+' '+m[3]).indexOf(q) > -1; });
-    ul.innerHTML = list.length ? list.map(function(m,i){ return '<li class="'+m[0]+'" style="animation-delay:'+(i*0.02)+'s"><span class="ic">'+(m[0]==='ok'?'✓':'✕')+'</span><span><span class="nm">'+m[1]+'</span><span class="ds">'+m[2]+'</span></span><span class="tg">'+(m[0]==='ok'?'Accepté':'Interdit')+'</span></li>'; }).join('') : '<li class="empty" style="display:block">Pas trouvé. Montrez-nous l\'étiquette de la bombe : on vous répond tout de suite.</li>';
+  function render(q){ q = norm(q.trim());
+    var list = MATS.filter(function(x){ return !q || norm(x[1]+' '+x[2]+' '+x[3]).indexOf(q) > -1; });
+    ul.innerHTML = list.length ? list.map(function(x,k){ return '<li class="'+x[0]+'" style="animation-delay:'+(k*0.02)+'s"><span class="ic">'+(x[0]==='ok'?'✓':'✕')+'</span><span><span class="nm">'+x[1]+'</span><span class="ds">'+x[2]+'</span></span><span class="tg">'+(x[0]==='ok'?'Accepté':'Interdit')+'</span></li>'; }).join('') : '<li class="empty">Pas trouvé. Montrez-nous l\'étiquette : on vous répond tout de suite.</li>';
   }
   inp.addEventListener('input', function(){ render(inp.value); }); render('');
-})();
+};
 
-/* ------------------------------------------------------------
-   09 1 000 mots → essai gratuit
------------------------------------------------------------- */
-(function(){
-  var box = $('#words'), W = ['bactéries','sueur','sel','sébum','odeur','champignons','ozone','UV-C','brume','microns','hygiène','confort','mousse','calotte','séchage','45 °C','étude','preuve','abonnement','0,90 €','5 min 50','dorsale','Malassezia','staphylocoque','SARM','teigne','poux','acné','frottement','chaleur','laboratoire','cristaux','fibres','casque','bombe','cavalier','écurie','club','protection','santé'];
-  var html = '', n = window.innerWidth < 500 ? 90 : 150;
-  for(var i=0;i<n;i++){ var x = Math.random()*92, y = Math.random()*90; html += '<span style="left:'+x+'%;top:'+y+'%;transform:rotate('+(Math.random()*30-15)+'deg)">'+W[i % W.length]+'</span>'; }
-  box.insertAdjacentHTML('afterbegin', html);
-  box.addEventListener('click', function(){
-    if(box.classList.contains('blown')){ box.classList.remove('blown'); $$('span', box).forEach(function(s){ if(!s.classList.contains('hint')) s.style.transform = s.style.transform.replace(/translate\([^)]*\)\s*/,''); }); return; }
-    $$('span', box).forEach(function(s){ if(s.classList.contains('hint')) return; var a = Math.random()*Math.PI*2, d = 200+Math.random()*300; s.style.transform = 'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-120)+'px) '+s.style.transform; });
-    box.classList.add('blown');
-  });
-})();
+INIT.sante = function(){
+  var S = [
+    ['Vous posez la bombe, la porte se ferme.','Rien ne démarre avant.'],
+    ['UV-C et ozone assainissent la cabine.','L\'ozone atteint les fibres que la lumière ne touche pas.'],
+    ['Le catalyseur détruit l\'ozone.','O₃ → O₂ : il redevient de l\'oxygène, avant toute ouverture.'],
+    ['Brume d\'eau déminéralisée et de désinfectant.','Sans parfum ajouté, sans rinçage.'],
+    ['Séchage doux et extraction de l\'air.','L\'air de la cabine est renouvelé.'],
+    ['La porte s\'ouvre.','Bombe propre, sèche, prête à porter.']
+  ];
+  var i = 0, t = $('#stxt'), dots = $('#sdots'); dots.innerHTML = S.map(function(){return '<i></i>'}).join('');
+  function op(id,v){ $('#'+id).setAttribute('opacity', v); }
+  function show(){
+    t.innerHTML = S[i][0]+'<small>'+S[i][1]+'</small>';
+    $$('i',dots).forEach(function(d,k){ d.classList.toggle('on', k<=i); });
+    op('sUV', i===1?1:0); op('sO3', i===1?1:(i===2?.35:0)); op('sCat', i===2?1:0); op('sMist', i===3?1:0); op('sFan', i===4?1:0); op('sOk', i===5?1:0);
+    $('#sDoor').style.opacity = i===0 ? 1 : (i===5 ? 0 : .55);
+    $('#snext').textContent = i===S.length-1 ? '↺' : '▶';
+  }
+  $('#snext').addEventListener('click', function(){ i = (i+1) % S.length; show(); });
+  show();
+};
 
+INIT.enfants = function(){ var d = $('#door'), h = $('#doorHint'); d.addEventListener('click', function(){ d.classList.toggle('closed'); h.textContent = d.classList.contains('closed') ? 'Verrouillé · le soin peut démarrer' : 'Touchez la porte'; }); };
+
+INIT.equipement = function(){
+  var E = {
+    bombe:{slot:'slotTop', rows:[['Où','Compartiment du haut'],['Quoi','La bombe entière, sans démonter la mousse'],['Cycle','UV-C, ozone, brume, séchage doux']]},
+    gants:{slot:'slotGlove', rows:[['Où','Compartiment du bas'],['Quoi','Gants textiles et synthétiques'],['Pas encore','Gants en cuir naturel : bientôt']]},
+    dorsale:{slot:'slotBack', rows:[['Où','Compartiment du bas'],['Quoi','Dorsale, gilet de protection en mousse'],['Cycle','Assainie et séchée, comme la bombe']]}
+  };
+  var tiles = $$('.eq');
+  function pick(e){
+    tiles.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-e')===e); });
+    ['slotTop','slotGlove','slotBack'].forEach(function(s){ var g = $('#'+s); g.setAttribute('opacity', s===E[e].slot ? 1 : 0); });
+    var g = $('#'+E[e].slot); g.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
+    $('#eqSpec').innerHTML = E[e].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
+  }
+  tiles.forEach(function(t){ t.addEventListener('click', function(){ pick(t.getAttribute('data-e')); }); });
+  pick('bombe');
+};
+
+INIT.eco = function(){};
+
+route();
 })();
 
 </script>
