@@ -704,21 +704,19 @@ body.v-home .tb-l .chip{visibility:hidden}
 body.v-home .topbar .progress{display:none}
 
 /* neige entassée sous le header (accueil) */
-.drift{position:fixed;z-index:299;left:0;right:0;top:calc(var(--hdr) + env(safe-area-inset-top) - 1px);height:54px;pointer-events:none;display:none}
+.drift{position:fixed;z-index:299;left:0;right:0;top:calc(var(--hdr) + env(safe-area-inset-top) - 1px);height:30px;pointer-events:none;display:none}
 body.v-home .drift{display:block}
-.drift svg{display:block;width:100%;height:54px}
-.santa{position:absolute;bottom:20px;height:32px;left:0;transition:transform .45s linear;cursor:pointer;pointer-events:auto}
+.drift svg{display:block;width:100%;height:30px;filter:drop-shadow(0 2px 3px rgba(120,190,230,.25))}
+.brandmini{position:relative;z-index:1}
+.santa{position:absolute;z-index:5;bottom:-2px;left:0;height:26px;cursor:pointer;display:none}
+body.v-home .santa{display:block}
 .santa img{height:100%;width:auto;display:block}
-.santa .bubble{position:absolute;left:78%;bottom:100%;margin-bottom:6px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--ink-bright);color:#000;font-size:11.5px;padding:5px 9px;border-radius:10px;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
-.santa.talk .bubble{opacity:1;transform:translateX(-50%) scale(1)}
+.santa .bubble{position:absolute;left:100%;top:-4px;margin-left:4px;transform:scale(.6);transform-origin:left center;opacity:0;background:var(--ink-bright);color:#000;font-size:11.5px;padding:4px 9px;border-radius:10px;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
+.santa.talk .bubble{opacity:1;transform:scale(1)}
 
 /* ---------- accueil ---------- */
 #snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:250;display:none}
 body.v-home #snow{display:block}
-.stationbg{position:fixed;inset:0;z-index:0;display:none;pointer-events:none;background:#000}
-body.v-home .stationbg{display:block}
-.stationbg img{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);height:86vh;width:auto;max-width:none;opacity:.34;filter:grayscale(20%) blur(.4px)}
-.stationbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.15) 0%,rgba(0,0,0,.75) 75%,#000 100%)}
 #home{position:relative;z-index:1;min-height:100svh;padding:calc(var(--hdr) + env(safe-area-inset-top) + 64px) 0 calc(40px + env(safe-area-inset-bottom))}
 .home-h{text-align:center}
 .home-h h1{font-size:clamp(30px,7.5vw,46px);line-height:1.12}
@@ -791,16 +789,19 @@ body.v-home .stationbg{display:block}
 .shock.in span{opacity:1;transform:none}
 .shock span:nth-child(2n){color:#fff}
 .germfig{position:relative}
-.germfig .colonies{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
-.germfig.dirty .colonies{opacity:1}
+.germfig{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;overflow:hidden}
+.germfig .colonies{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.reveal-h{position:absolute;top:0;bottom:0;left:0;width:2px;z-index:2;background:var(--germ);box-shadow:0 0 12px rgba(163,230,53,.8);transform:translateX(-1px);pointer-events:none}
+.reveal-h::after{content:'‹ ›';position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#000;border:1.5px solid var(--germ);color:var(--germ);font-size:16px;display:flex;align-items:center;justify-content:center}
+.hot .hl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:4;font-size:clamp(9px,2.4vw,12px);letter-spacing:.06em;color:#000;background:var(--germ);padding:1px 6px;white-space:nowrap;font-family:Calibri,sans-serif}
+.slidehint{margin-top:8px;font-size:12px;color:var(--dim);text-align:center}
 .colonies i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.95) 0%,rgba(101,163,13,.75) 45%,rgba(77,124,15,0) 72%);mix-blend-mode:screen;animation:grow 3.6s ease-in-out infinite alternate}
 @keyframes grow{from{transform:scale(.55)}to{transform:scale(1.12)}}
-.hot{position:absolute;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;background:none;border:0;padding:0}
+.hot{position:absolute;z-index:3;width:16%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;background:none;border:0;padding:0}
 .hot::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--germ);opacity:0;animation:ring 2.4s ease-out infinite}
 .hot:nth-of-type(2)::after{animation-delay:.4s}.hot:nth-of-type(3)::after{animation-delay:.8s}.hot:nth-of-type(4)::after{animation-delay:1.2s}.hot:nth-of-type(5)::after{animation-delay:1.6s}.hot:nth-of-type(6)::after{animation-delay:2s}
 .hot.on{box-shadow:0 0 0 2px var(--germ),0 0 26px rgba(163,230,53,.6)}
 @keyframes ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
-.dirtybtn{margin-top:12px}
 .factbox{margin-top:14px;min-height:118px;background:#0b1104;border:1px solid #2f4a12;padding:18px 20px;transition:border-color .3s}
 .factbox.flash{border-color:var(--germ)}
 .factbox .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--germ)}
@@ -925,28 +926,32 @@ body.v-home .stationbg{display:block}
   <a class="brandmini" href="#" id="brand"><img src="stand-logo.webp" alt=""><span>NEPHELE</span></a>
   <div class="tb-r"><button class="qrbtn" id="qrbtn" aria-label="Afficher le QR code"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="5.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="16.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="5.5" y="16.5" width="2" height="2" fill="#fff"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg></button></div>
   <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="santa" id="santa"><span class="bubble">Ho ho ho !</span><img src="stand-santa-nuit.webp" alt="Père Noël tirant son traîneau"></div>
 </header>
 
 <div class="drift" id="drift">
-  <svg viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="0" y="0" width="1200" height="36" fill="#fff"/><g transform="translate(0,20) scale(1,1.4)"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f2f6f9"/><stop offset="1" stop-color="#d9e3ea"/></linearGradient></defs>
-    <path d="M0 0 H1200 V9 C1188 14,1176 17,1160 15 C1142 13,1132 21,1112 20 C1092 19,1086 12,1064 13 C1040 14,1030 23,1006 22 C984 21,978 13,956 14 C932 15,926 22,902 21 C878 20,870 12,846 13 C824 14,818 24,792 23 C768 22,762 13,740 14 C716 15,708 21,684 20 C662 19,654 12,632 13 C608 14,600 22,576 22 C552 22,546 13,522 14 C500 15,492 23,468 22 C444 21,438 12,414 13 C392 14,384 21,360 21 C336 21,330 13,306 14 C284 15,276 23,252 22 C228 21,222 12,198 13 C176 14,168 21,144 21 C120 21,114 13,90 14 C68 15,60 22,36 21 C20 20,10 15,0 15 Z" fill="url(#sg)"/>
-    <g fill="#e9f0f5"><path d="M156 15 l3 8 l3 -8 Z"/><path d="M420 13 l2.5 9 l2.5 -9 Z"/><path d="M640 13 l3 7 l3 -7 Z"/><path d="M890 13 l2.5 10 l2.5 -10 Z"/><path d="M1080 13 l3 8 l3 -8 Z"/></g>
-    <g fill="#fff" opacity=".9"><ellipse cx="300" cy="6" rx="40" ry="3"/><ellipse cx="760" cy="6" rx="60" ry="3"/><ellipse cx="1050" cy="5" rx="35" ry="2.5"/></g></g>
+  <svg aria-hidden="true">
+    <defs>
+      <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d6f1fb"/><stop offset="1" stop-color="#9fdcf2" stop-opacity=".35"/></linearGradient>
+      <pattern id="snowtile" width="160" height="30" patternUnits="userSpaceOnUse">
+        <g fill="url(#ice)"><path d="M5.6 7.5 Q7.2 12.4 8 16.5 Q8.8 12.4 10.4 7.5Z"/><path d="M16.9 7.5 Q18.3 10.2 19 12.5 Q19.7 10.2 21.1 7.5Z"/><path d="M28.1 7.5 Q30.0 15.2 31 21.5 Q32.0 15.2 33.9 7.5Z"/><path d="M37.9 7.5 Q39.3 10.8 40 13.5 Q40.7 10.8 42.1 7.5Z"/><path d="M49.5 7.5 Q51.1 13.0 52 17.5 Q52.9 13.0 54.5 7.5Z"/><path d="M61.0 7.5 Q62.3 9.7 63 11.5 Q63.7 9.7 65.0 7.5Z"/><path d="M72.9 7.5 Q74.9 16.9 76 24.5 Q77.1 16.9 79.1 7.5Z"/><path d="M83.8 7.5 Q85.2 11.4 86 14.5 Q86.8 11.4 88.2 7.5Z"/><path d="M94.4 7.5 Q96.1 13.6 97 18.5 Q97.9 13.6 99.6 7.5Z"/><path d="M106.0 7.5 Q107.3 10.2 108 12.5 Q108.7 10.2 110.0 7.5Z"/><path d="M117.2 7.5 Q119.0 14.7 120 20.5 Q121.0 14.7 122.8 7.5Z"/><path d="M128.9 7.5 Q130.3 10.8 131 13.5 Q131.7 10.8 133.1 7.5Z"/><path d="M140.6 7.5 Q142.2 12.4 143 16.5 Q143.8 12.4 145.4 7.5Z"/><path d="M151.0 7.5 Q152.3 9.7 153 11.5 Q153.7 9.7 155.0 7.5Z"/></g>
+        <path fill="#fff" d="M0 0H160V6C152 8.5,144 9.5,134 8C124 6.5,116 9.5,104 9.5C92 9.5,86 6.8,74 7C62 7.2,56 10,44 9.6C32 9.2,24 6.5,14 6.8C8 7,4 7.5,0 6Z"/>
+        <path fill="none" stroke="#cfeaf6" stroke-width=".7" d="M0 6C4 7.5,8 7,14 6.8C24 6.5,32 9.2,44 9.6C56 10,62 7.2,74 7C86 6.8,92 9.5,104 9.5C116 9.5,124 6.5,134 8C144 9.5,152 8.5,160 6"/>
+        <g fill="none" stroke="#fff" stroke-width=".6" stroke-linecap="round" opacity=".9"><path d="M7.2 9.0 L7.8 13.8"/><path d="M30.0 9.0 L30.8 17.3"/><path d="M51.1 9.0 L51.8 14.5"/><path d="M74.9 9.0 L75.8 19.4"/><path d="M96.1 9.0 L96.8 15.2"/><path d="M119.0 9.0 L119.8 16.6"/><path d="M142.2 9.0 L142.8 13.8"/></g>
+        <g fill="#fff"><circle cx="36" cy="3" r=".7"/><circle cx="92" cy="2.5" r=".6"/><circle cx="128" cy="3.4" r=".7"/></g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="30" fill="url(#snowtile)"/>
   </svg>
-  <div class="santa" id="santa"><span class="bubble">Ho ho ho !</span><img src="stand-santa-rouge.webp" alt="Père Noël tirant son traîneau"></div>
 </div>
 
 <canvas id="snow"></canvas>
-<div class="stationbg"><img src="stand-hero.webp" alt=""></div>
 
 <!-- ======================= ACCUEIL ======================= -->
 <main class="view" id="home">
   <div class="wrap">
     <div class="home-h">
-      <div class="eyebrow">Station de soin · casques et protections</div>
       <h1>Une question ?<br>La réponse en 15 secondes.</h1>
-      <p>Touchez un sujet.</p>
     </div>
     <ol class="qlist" id="qlist"></ol>
     <div class="home-foot">NEPHELE · Entreprise française</div>
@@ -975,14 +980,15 @@ body.v-home .stationbg{display:block}
   <div class="fig germfig" id="coupe">
     <img src="stand-coupe.webp" alt="Coupe d'une bombe : sueur, sel, sébum, bactéries, levures, champignons">
     <div class="colonies" id="colonies"></div>
-    <button class="hot" style="left:16.6%;top:22.5%" data-f="0" aria-label="Sueur"></button>
-    <button class="hot" style="left:11.6%;top:49.5%" data-f="1" aria-label="Sel"></button>
-    <button class="hot" style="left:16.4%;top:77%" data-f="2" aria-label="Sébum"></button>
-    <button class="hot" style="left:83.6%;top:22.5%" data-f="3" aria-label="Bactéries"></button>
-    <button class="hot" style="left:88.6%;top:49.5%" data-f="4" aria-label="Levures"></button>
-    <button class="hot" style="left:83.6%;top:77%" data-f="5" aria-label="Champignons"></button>
+    <div class="reveal-h" id="revH"></div>
+    <button class="hot" style="left:16.6%;top:22.5%" data-f="0" aria-label="Sueur"><span class="hl">Sueur</span></button>
+    <button class="hot" style="left:11.6%;top:49.5%" data-f="1" aria-label="Sel"><span class="hl">Sel</span></button>
+    <button class="hot" style="left:16.4%;top:77%" data-f="2" aria-label="Sébum"><span class="hl">Sébum</span></button>
+    <button class="hot" style="left:83.6%;top:22.5%" data-f="3" aria-label="Bactéries"><span class="hl">Bactéries</span></button>
+    <button class="hot" style="left:88.6%;top:49.5%" data-f="4" aria-label="Levures"><span class="hl">Levures</span></button>
+    <button class="hot" style="left:83.6%;top:77%" data-f="5" aria-label="Moisissures"><span class="hl">Moisissures</span></button>
   </div>
-  <button class="btn dirtybtn" id="dirtybtn" type="button">Voir ce qui vit dedans</button>
+  <p class="slidehint">← Glissez sur l'image pour faire apparaître les microbes →</p>
   <div class="factbox" id="factbox"><div class="k">Touchez une bulle</div><div class="v">Six choses s'accumulent dans la doublure. Aucune ne se voit à l'œil nu.</div></div>
 
   <div class="petri" id="petri">
@@ -992,26 +998,6 @@ body.v-home .stationbg{display:block}
   <div class="hero-stat" style="margin-top:34px">
     <div class="num reveal-pop" style="color:var(--germ)">1 sur 3</div>
     <div class="cap">des staphylocoques dorés trouvés dans les casques résistait aux antibiotiques (SARM)<br>Sapkota et al., Int J Microbiol, 2020 · 130 casques, 392 bactéries, 346 champignons</div>
-  </div>
-
-  <h2 style="margin-top:46px;font-size:24px">Avant · Après</h2>
-  <p class="lede">Glissez le curseur.</p>
-  <div class="ba" id="ba">
-    <svg viewBox="0 0 400 250" aria-hidden="true">
-      <use href="#helmet" x="0" y="0"/>
-      <g fill="#a3e635" stroke="#4d7c0f" stroke-width=".8" opacity=".9">
-        <circle class="wig" cx="140" cy="140" r="6"/><circle class="wig" style="animation-delay:.3s" cx="162" cy="118" r="4"/><circle class="wig" style="animation-delay:.6s" cx="200" cy="130" r="7"/><circle class="wig" cx="236" cy="112" r="5"/><circle class="wig" style="animation-delay:.9s" cx="262" cy="148" r="6"/><circle class="wig" cx="214" cy="160" r="4"/><circle class="wig" style="animation-delay:.4s" cx="118" cy="158" r="4"/><circle class="wig" cx="288" cy="160" r="5"/>
-        <ellipse class="wig" cx="180" cy="152" rx="8" ry="3"/><ellipse class="wig" style="animation-delay:.7s" cx="250" cy="128" rx="7" ry="2.5"/>
-      </g>
-      <g fill="none" stroke="#fff" stroke-width="1.2"><rect x="186" y="98" width="7" height="7"/><rect x="240" y="168" width="6" height="6"/><rect x="150" y="170" width="6" height="6"/></g>
-      <g fill="none" stroke="#a3e635" stroke-width="1.4" stroke-linecap="round"><path class="waft" d="M150 52 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:.8s" d="M200 46 c-6 -8 6 -12 0 -20"/><path class="waft" style="animation-delay:1.6s" d="M250 52 c-6 -8 6 -12 0 -20"/></g>
-    </svg>
-    <svg class="after" viewBox="0 0 400 250" aria-hidden="true" style="background:#000">
-      <use href="#helmet" x="0" y="0"/>
-      <g fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"><path class="twinkle" d="M300 70 v16 M292 78 h16"/><path class="twinkle" style="animation-delay:.6s" d="M110 86 v10 M105 91 h10"/><path class="twinkle" style="animation-delay:1.1s" d="M250 40 v12 M244 46 h12"/></g>
-    </svg>
-    <span class="lab l">Avant</span><span class="lab r">Après</span>
-    <div class="handle" id="baH"></div>
   </div>
 
   <h2 style="margin-top:46px;font-size:24px">La réponse NEPHELE</h2>
@@ -1187,21 +1173,23 @@ body.v-home .stationbg{display:block}
 <section class="q" id="equipement" data-t="Quel équipement ?">
   <div class="eyebrow">08 · Quel équipement ?</div>
   <h2>Bombe, gants, dorsale.</h2>
-  <p class="lede">Touchez un équipement pour le déposer dans la station.</p>
+  <p class="lede">Touchez un ou plusieurs équipements : tout entre ensemble dans le compartiment du haut.</p>
   <div class="equip" id="equip">
     <div class="eq" data-e="bombe"><svg viewBox="0 0 100 70"><use href="#helmetS"/></svg><div class="pn">Bombe</div></div>
     <div class="eq" data-e="gants"><svg viewBox="0 0 100 70"><use href="#gloveS"/></svg><div class="pn">Gants</div></div>
     <div class="eq" data-e="dorsale"><svg viewBox="0 0 100 70"><use href="#backS"/></svg><div class="pn">Dorsale</div></div>
   </div>
   <div class="eqstage">
-    <svg viewBox="0 0 400 240" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="140" y="10" width="120" height="222" rx="5"/>
-      <rect x="152" y="20" width="56" height="70" rx="3"/><rect x="220" y="36" width="24" height="30" rx="2" stroke-width="1.5"/>
-      <rect x="152" y="100" width="96" height="58"/><rect x="152" y="166" width="96" height="58"/>
-      <g class="slot" id="slotTop" opacity="0"><g transform="translate(136,86) scale(.3)"><use href="#helmet"/></g></g>
-      <g class="slot" id="slotGlove" opacity="0"><g transform="translate(156,168) scale(.8)"><use href="#gloveS"/></g></g>
-      <g class="slot" id="slotBack" opacity="0"><g transform="translate(158,166) scale(.85)"><use href="#backS"/></g></g>
-      <text id="eqTxt" x="200" y="-2" fill="#8c8c8c" stroke="none" font-size="11" text-anchor="middle" font-family="Calibri,sans-serif"></text>
+    <svg viewBox="60 0 280 240" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="116" y="6" width="168" height="228" rx="5"/>
+      <rect x="128" y="16" width="70" height="40" rx="3"/><rect x="214" y="20" width="24" height="32" rx="2" stroke-width="1.5"/><circle cx="256" cy="36" r="6" stroke-width="1.4"/>
+      <rect x="128" y="66" width="144" height="104" rx="2"/>
+      <rect x="128" y="178" width="144" height="46" rx="2" stroke="#555"/>
+      <text x="200" y="205" fill="#555" stroke="none" font-size="10" text-anchor="middle" font-family="Calibri,sans-serif" letter-spacing="1.5">BIENTÔT · CUIRS</text>
+      <g class="slot" id="slotTop" opacity="0"><g transform="translate(169,108) scale(.62)"><use href="#helmetF"/></g></g>
+      <g class="slot" id="slotGlove" opacity="0"><g transform="translate(280,131) scale(-.55,.55)"><use href="#gloveS"/></g><g transform="translate(228,128) scale(.55)"><use href="#gloveS"/></g></g>
+      <g class="slot" id="slotBack" opacity="0"><g transform="translate(200,99) rotate(-85) scale(.7) translate(-50,-36)"><use href="#backS"/></g></g>
+      <text id="eqTxt" x="200" y="160" fill="#8c8c8c" stroke="none" font-size="10" text-anchor="middle" font-family="Calibri,sans-serif"></text>
     </svg>
   </div>
   <div class="spec" style="margin-top:14px" id="eqSpec"></div>
@@ -1232,6 +1220,13 @@ body.v-home .stationbg{display:block}
       <path d="M118 186 L154 226 L196 226 L232 188" stroke-width="1.8"/>
       <rect x="166" y="220" width="18" height="12" rx="2" stroke-width="1.6"/>
       <path d="M154 226 L166 226 M184 226 L196 226" stroke-width="1.8"/>
+    </g>
+    <g id="helmetF" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 60 C11 30,28 8,50 8 C72 8,89 30,86 60"/>
+      <path d="M14 60 C32 66,68 66,86 60"/>
+      <path d="M17 50 C34 44,66 44,83 50 C80 58,20 58,17 50 Z" stroke-width="1.8"/>
+      <path d="M50 8 V44" stroke-width="1.3"/><path d="M36 13 C31 24,30 34,31 45" stroke-width="1.3"/><path d="M64 13 C69 24,70 34,69 45" stroke-width="1.3"/>
+      <path d="M22 63 L34 80 H66 L78 63" stroke-width="1.6"/><rect x="45" y="76" width="10" height="7" rx="1.5" stroke-width="1.4"/>
     </g>
     <g id="helmetS" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 52 C10 30,26 14,50 13 C72 12,86 26,88 44"/><path d="M88 44 C93 45,97 47,99 50 C96 52,92 52,88 51"/><path d="M12 52 C30 55,70 55,88 51"/><path d="M50 13 C47 26,47 40,49 54" stroke-width="1.2"/><path d="M28 60 L40 68 H58 L70 60" stroke-width="1.4"/>
@@ -1328,14 +1323,15 @@ addEventListener('scroll', onScroll, {passive:true});
   requestAnimationFrame(draw);
 })();
 
-/* Père Noël : avance pas à pas sur la neige du header */
+/* Père Noël : sur la barre noire, avance par à-coups toutes les 0,5 s (passe devant le logo) */
 (function(){
-  var s = $('#santa'), x = 16, step = 6, msgs = ['Ho ho ho !','Une bombe propre pour Noël','Essai offert aujourd\'hui !','5 min 50, le temps d\'un chocolat'], k = 0, pause = 0;
+  var s = $('#santa'), x = 10, step = 9, msgs = ['Ho ho ho !','Une bombe propre pour Noël','Essai offert aujourd\'hui !','5 min 50, le temps d\'un chocolat'], k = 0, pause = 0;
+  s.style.transform = 'translateX('+x+'px)';
   setInterval(function(){
     if(!body.classList.contains('v-home')) return;
     if(pause > 0){ pause--; return; }
-    x += step; var w = s.offsetWidth || 104;
-    if(x > innerWidth + 10){ x = -w - 10; s.style.transition = 'none'; s.style.transform = 'translateX('+x+'px)'; void s.offsetWidth; s.style.transition = ''; return; }
+    var w = s.offsetWidth || 68;
+    x += step; if(x > innerWidth + 6) x = -w - 6;
     s.style.transform = 'translateX('+x+'px)';
   }, 500);
   s.addEventListener('click', function(){ s.querySelector('.bubble').textContent = msgs[k++ % msgs.length]; s.classList.add('talk'); pause = 5; setTimeout(function(){ s.classList.remove('talk'); }, 2500); });
@@ -1370,9 +1366,15 @@ INIT.science = function(){
   var spots = [[16.6,22.5,13],[11.6,49.5,13],[16.4,77,13],[83.6,22.5,13],[88.6,49.5,13],[83.6,77,13],[44,52,7],[52,40,6],[58,62,8],[47,70,6],[62,46,5],[40,38,5],[55,78,6]];
   var html = ''; spots.forEach(function(p){ for(var j=0;j<(p[2]>10?5:2);j++){ var r = p[2]*(0.35+Math.random()*0.5), dx = (Math.random()-.5)*p[2]*.9, dy = (Math.random()-.5)*p[2]*1.4; html += '<i style="left:'+(p[0]+dx-r/2)+'%;top:'+(p[1]+dy-r*0.89)+'%;width:'+r+'%;aspect-ratio:1;animation-delay:'+(Math.random()*3).toFixed(2)+'s"></i>'; } });
   $('#colonies').innerHTML = html;
-  var fig = $('#coupe'), btn = $('#dirtybtn');
-  btn.addEventListener('click', function(){ var d = fig.classList.toggle('dirty'); btn.textContent = d ? 'Masquer les microbes' : 'Voir ce qui vit dedans'; });
-  setTimeout(function(){ fig.classList.add('dirty'); btn.textContent = 'Masquer les microbes'; }, 1200);
+  /* curseur : glisser sur l'image fait apparaître les microbes */
+  var fig = $('#coupe'), col = $('#colonies'), rh = $('#revH'), down = false, sx = 0, moved = false, cur = 0, anim = true;
+  function setP(p){ cur = Math.max(0, Math.min(1, p)); col.style.clipPath = 'inset(0 '+((1-cur)*100)+'% 0 0)'; rh.style.left = (cur*100)+'%'; }
+  function px(x){ var r = fig.getBoundingClientRect(); return (x - r.left)/r.width; }
+  setP(0.06);
+  fig.addEventListener('pointerdown', function(e){ down = true; moved = false; sx = e.clientX; anim = false; });
+  fig.addEventListener('pointermove', function(e){ if(!down) return; if(Math.abs(e.clientX - sx) > 6) moved = true; if(moved) setP(px(e.clientX)); });
+  addEventListener('pointerup', function(){ down = false; }); addEventListener('pointercancel', function(){ down = false; });
+  watch([fig], function(){ if(reduce){ setP(.55); return; } var t0 = performance.now(); (function a(t){ if(!anim) return; var p = (t-t0)/2600; if(p>1){ setP(.55); return; } setP(.06 + .49*(1-Math.pow(1-p,3)) + .12*Math.sin(p*Math.PI)); requestAnimationFrame(a); })(t0); }, 0.5);
   var F = [
     {k:'Sueur rance', v:'Le front transpire parmi les plus fort du corps, et sa sueur est l\'une des plus salées. La mousse la boit à chaque séance, puis elle tourne.', s:'Baker, Sports Med, 2017'},
     {k:'Cristaux de sel', v:'La sueur sèche, le sel reste. Il cristallise dans les fibres, durcit la mousse et irrite le front.', s:'Baker, Sports Med, 2017'},
@@ -1382,17 +1384,10 @@ INIT.science = function(){
     {k:'Moisissures', v:'346 champignons dans les mêmes casques, moisissures Aspergillus en tête. À l\'écurie, la teigne du cheval peut même passer au cavalier.', s:'Sapkota 2020 · Veraldi et al., Infection, 2017'}
   ];
   var box = $('#factbox'), hots = $$('.hot');
-  hots.forEach(function(h){ h.addEventListener('click', function(){ var f = F[+h.getAttribute('data-f')]; hots.forEach(function(x){x.classList.remove('on')}); h.classList.add('on'); fig.classList.add('dirty'); box.innerHTML = '<div class="k">'+f.k+'</div><div class="v">'+f.v+'</div><div class="s">'+f.s+'</div>'; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); setTimeout(function(){box.classList.remove('flash')}, 600); }); });
+  hots.forEach(function(h){ h.addEventListener('click', function(){ var f = F[+h.getAttribute('data-f')]; hots.forEach(function(x){x.classList.remove('on')}); h.classList.add('on'); anim = false; var hx = parseFloat(h.style.left)/100; if(cur < hx + .09) setP(hx > .5 ? 1 : hx + .09); box.innerHTML = '<div class="k">'+f.k+'</div><div class="v">'+f.v+'</div><div class="s">'+f.s+'</div>'; box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash'); setTimeout(function(){box.classList.remove('flash')}, 600); }); });
   /* boîtes de Petri qui poussent */
   function grow(g, n){ var NS='http://www.w3.org/2000/svg', made=0; var iv = setInterval(function(){ if(made>=n){ clearInterval(iv); return; } var a=Math.random()*6.283, rr=Math.sqrt(Math.random())*40, c=document.createElementNS(NS,'circle'); c.setAttribute('cx',60+Math.cos(a)*rr); c.setAttribute('cy',60+Math.sin(a)*rr); c.setAttribute('r',1.5+Math.random()*4.5); c.setAttribute('fill', Math.random()<.75 ? '#a3e635' : '#fefce8'); c.setAttribute('opacity', .55+Math.random()*.4); c.style.transformOrigin='center'; c.style.transformBox='fill-box'; c.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'}); g.appendChild(c); made++; }, 45); }
   watch([$('#petri')], function(){ grow($('#colA'), 70); grow($('#colB'), 9); }, 0.4);
-  /* avant / après */
-  var ba = $('#ba'), after = ba.querySelector('.after'), hd = $('#baH'), drag = false;
-  function set(x){ var r = ba.getBoundingClientRect(), p = Math.max(0, Math.min(1, (x - r.left)/r.width)); after.style.clipPath = 'inset(0 0 0 '+(p*100)+'%)'; hd.style.left = (p*100)+'%'; }
-  ba.addEventListener('pointerdown', function(e){ drag = true; ba.setPointerCapture(e.pointerId); set(e.clientX); });
-  ba.addEventListener('pointermove', function(e){ if(drag) set(e.clientX); });
-  ba.addEventListener('pointerup', function(){ drag = false; }); ba.addEventListener('pointercancel', function(){ drag = false; });
-  watch([ba], function(){ if(reduce) return; var t0 = performance.now(); (function a(t){ var p = (t-t0)/2200, r = ba.getBoundingClientRect(); if(p>1){ set(r.left + r.width*.5); return; } set(r.left + r.width*(.5 + .32*Math.sin(p*Math.PI*2))); requestAnimationFrame(a); })(t0); }, 0.6);
 };
 
 INIT.lavelinge = function(){
@@ -1483,19 +1478,22 @@ INIT.enfants = function(){ var d = $('#door'), h = $('#doorHint'); d.addEventLis
 
 INIT.equipement = function(){
   var E = {
-    bombe:{slot:'slotTop', rows:[['Où','Compartiment du haut'],['Quoi','La bombe entière, sans démonter la mousse'],['Cycle','UV-C, ozone, brume, séchage doux']]},
-    gants:{slot:'slotGlove', rows:[['Où','Compartiment du bas'],['Quoi','Gants textiles et synthétiques'],['Pas encore','Gants en cuir naturel : bientôt']]},
-    dorsale:{slot:'slotBack', rows:[['Où','Compartiment du bas'],['Quoi','Dorsale, gilet de protection en mousse'],['Cycle','Assainie et séchée, comme la bombe']]}
+    bombe:{slot:'slotTop', n:'Bombe', v:'Entière, sans démonter la mousse'},
+    gants:{slot:'slotGlove', n:'Gants', v:'La paire, textiles ou synthétiques'},
+    dorsale:{slot:'slotBack', n:'Dorsale', v:'Gilet de protection en mousse'}
   };
-  var tiles = $$('.eq');
-  function pick(e){
-    tiles.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-e')===e); });
-    ['slotTop','slotGlove','slotBack'].forEach(function(s){ var g = $('#'+s); g.setAttribute('opacity', s===E[e].slot ? 1 : 0); });
-    var g = $('#'+E[e].slot); g.animate([{transform:'translateY(-30px)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'});
-    $('#eqSpec').innerHTML = E[e].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
+  var tiles = $$('.eq'), sel = {};
+  function draw(entering){
+    tiles.forEach(function(x){ x.classList.toggle('on', !!sel[x.getAttribute('data-e')]); });
+    Object.keys(E).forEach(function(k){ var g = $('#'+E[k].slot); g.setAttribute('opacity', sel[k] ? 1 : 0); });
+    entering.forEach(function(k){ $('#'+E[k].slot).animate([{transform:'translateY(-70px)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)'}); });
+    var on = Object.keys(E).filter(function(k){ return sel[k]; });
+    $('#eqTxt').textContent = on.length ? '' : 'Touchez un équipement';
+    var rows = on.length ? [['Où','Compartiment du haut, tout ensemble']].concat(on.map(function(k){ return [E[k].n, E[k].v]; })).concat([['Cycle','Un seul soin : UV-C, ozone, brume, séchage doux']]) : [['Où','Compartiment du haut']];
+    $('#eqSpec').innerHTML = rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
   }
-  tiles.forEach(function(t){ t.addEventListener('click', function(){ pick(t.getAttribute('data-e')); }); });
-  pick('bombe');
+  tiles.forEach(function(t){ t.addEventListener('click', function(){ var k = t.getAttribute('data-e'); sel[k] = !sel[k]; draw(sel[k] ? [k] : []); }); });
+  sel = {bombe:1, gants:1, dorsale:1}; draw(['bombe','gants','dorsale']);
 };
 
 INIT.eco = function(){};
