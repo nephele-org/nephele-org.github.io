@@ -781,7 +781,7 @@ body.v-home #snow{display:block}
 .pc-more{max-height:0;overflow:hidden;font-size:13.5px;color:var(--dim);transition:max-height .5s var(--ease),margin .5s}
 .pc-row.open .pc-more{max-height:120px;margin-top:10px}
 .pc-row.neph .pc-fill{background:linear-gradient(90deg,#9a9a9a,#fff)}
-.pc-row.best{border-bottom:1px solid #3e6b5a}
+.pc-row.best{border-bottom:none}
 .pc-row.best .pc-val{font-size:30px}
 .pc-row.inf .pc-val{font-size:40px;line-height:.8;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.6)}
 .pc-row.inf .pc-fill{background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 14px rgba(34,211,238,.5)}
@@ -961,7 +961,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes glow{50%{opacity:.35;transform:scale(1.08)}}
 @keyframes mist{0%{transform:translateY(40px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-220px) scale(1.6);opacity:0}}
-.h-hero-in{position:relative;margin-top:-104px;z-index:2;padding-bottom:30px;text-align:center}
+.h-hero-in{position:relative;margin-top:-84px;z-index:2;padding-bottom:30px;text-align:center}
 .h-title{font-size:clamp(33px,9vw,56px);line-height:1.08;color:var(--ink-bright);margin:0}
 .h-title span{display:block;opacity:0;transform:translateY(22px);filter:blur(6px);animation:tIn 1.1s var(--ease) forwards}
 .h-title span:nth-child(1){animation-delay:.25s}.h-title span:nth-child(2){animation-delay:.75s;color:#cfcfcf}
@@ -1001,11 +1001,12 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .h-photos .ph{aspect-ratio:1;background-size:cover;background-position:center;border:1px solid var(--border)}
 .h-photos .ph:nth-child(2){transition-delay:.12s}.h-photos .ph:nth-child(3){transition-delay:.24s}
 .h-reviews:empty{display:none}
-.h-reviews{display:grid;gap:10px;margin-top:16px}
-.h-rev{border:1px solid var(--border);background:var(--panel);padding:16px 18px}
-.h-rev .stars{color:#f5c518;letter-spacing:3px;font-size:16px;text-shadow:0 0 10px rgba(245,197,24,.35)}
-.h-rev q{display:block;margin-top:8px;font-family:Cambria,Georgia,serif;font-size:17px;line-height:1.4;color:var(--ink-bright);quotes:"« " " »"}
-.h-rev .who{margin-top:8px;font-size:12px;color:var(--dim)}
+.h-reviews{display:grid;gap:6px;margin-top:10px}
+.h-rev{border:1px solid var(--border);background:var(--panel);padding:10px 13px}
+.h-rev .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.h-rev .stars{color:#f5c518;letter-spacing:2px;font-size:12px;text-shadow:0 0 8px rgba(245,197,24,.35)}
+.h-rev q{display:block;margin-top:4px;font-family:Cambria,Georgia,serif;font-size:14.5px;line-height:1.35;color:var(--ink-bright);quotes:"« " " »"}
+.h-rev .who{font-size:11px;color:var(--dim);letter-spacing:.04em}
 .h-give{display:inline-block;margin-top:16px;font-size:13px;color:var(--ink);text-underline-offset:3px}
 /* questions */
 .h-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
@@ -1082,7 +1083,7 @@ if('onpagereveal' in window && !(window.matchMedia && matchMedia('(prefers-reduc
 <section class="h-hero">
   <div class="h-hero-img"><img src="stand-hero.webp" alt="Station NEPHELE, soin en cours"><span class="glow"></span><span class="mist"><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="wrap h-hero-in">
-    <h1 class="h-title"><span>Votre équipement vous protège.</span><span>Qui le protège&nbsp;?</span></h1>
+    <h1 class="h-title"><span>Votre équipement ne se lave jamais.</span><span>C'est votre peau qui en paie le prix.</span></h1>
     <a class="h-scroll" href="#probleme" aria-label="Découvrir"><i></i></a>
   </div>
 </section>
@@ -1182,12 +1183,11 @@ if('onpagereveal' in window && !(window.matchMedia && matchMedia('(prefers-reduc
     <div class="ph rv" style="background-image:url(photo-echange.webp)"></div>
   </div>
   <div class="h-reviews" id="avis"></div>
-  <a class="h-give" href="mailto:georebellac5@gmail.com?subject=Mon%20avis%20NEPHELE" data-ev="donner-avis">Vous l'avez essayée ? Donnez votre avis →</a>
 </section>
 
 <section class="wrap h-qs" id="questions">
   <div class="eyebrow">Vos questions</div>
-  <h2>Une question ? Touchez, on vous répond.</h2>
+  <h2>Une question ? La réponse en 15&nbsp;secondes.</h2>
   <div class="h-grid"><a class="hq" href="prix.html"><span class="hq-top"><span class="n">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h14M7 14h10M9 10h6M11 6h2"/></svg></span><b>Le prix</b><span class="hk">Moins cher qu'un lavage en laverie.</span></a><a class="hq" href="bombe-microbes.html"><span class="hq-top"><span class="n">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="9" r="3.2"/><circle cx="15.5" cy="15" r="3.8"/><circle cx="17" cy="6" r="1.5"/><circle cx="6" cy="17" r="1.2"/></svg></span><b>Preuve scientifique</b><span class="hk">Ce qui vit dans votre équipement.</span></a><a class="hq" href="machine-a-laver.html"><span class="hq-top"><span class="n">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="13" r="4.2"/><path d="M8 6h2"/></svg></span><b>Pourquoi pas la machine à laver ?</b><span class="hk">Elle ne prend que la mousse.</span></a><a class="hq" href="materiaux.html"><span class="hq-top"><span class="n">04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><circle cx="12" cy="17.5" r="3.5"/><path d="M15 6h2M15 9h2"/></svg></span><b>Matériaux et dégâts</b><span class="hk">Votre matière passe-t-elle ?</span></a><a class="hq" href="ecologie.html"><span class="hq-top"><span class="n">05</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 14-14 0 8-5 14-14 14z"/><path d="M5 19l8-8"/></svg></span><b>Écologie</b><span class="hk">Près de trois fois moins de CO₂.</span></a><a class="hq" href="ozone-sante.html"><span class="hq-top"><span class="n">06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><b>Dégâts sur la santé</b><span class="hk">Rien ne reste, ni sur l'équipement ni dans l'air.</span></a><a class="hq" href="securite-enfants.html"><span class="hq-top"><span class="n">07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18"/><path d="M15 12h1"/><path d="M5 3l6 2v18"/></svg></span><b>Sécurité des enfants</b><span class="hk">Tout se passe porte fermée.</span></a><a class="hq" href="equipement.html"><span class="hq-top"><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0v1H4z"/><path d="M2 16h20"/></svg></span><b>Quel équipement ?</b><span class="hk">Bombe, gants, dorsale.</span></a></div>
 </section>
 
@@ -1390,7 +1390,7 @@ INIT.lavelinge = function(){
     $('#cmp').innerHTML = M[m].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
   }
   $$('#seg button').forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-m')); }); });
-  show('ll'); setTimeout(function(){ show('np') }, 1800);
+  show('ll');
 };
 
 INIT.materiaux = function(){
@@ -1508,7 +1508,7 @@ var AVIS = [
 ];
 (function(){
   var box = document.getElementById('avis'); if(!box || !AVIS.length) return;
-  box.innerHTML = AVIS.map(function(a){ return '<div class="h-rev rv in"><div class="stars">★★★★★</div><q>'+a.texte+'</q><div class="who">'+a.nom+'</div></div>'; }).join('');
+  box.innerHTML = AVIS.map(function(a){ return '<div class="h-rev rv in"><div class="top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="who">'+a.nom+'</span></div><q>'+a.texte+'</q></div>'; }).join('');
 })();
 /* apparitions, compteurs */
 watch($$('.rv'), function(el){ el.classList.add('in'); }, 0.15);

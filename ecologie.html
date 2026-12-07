@@ -775,7 +775,7 @@ body.v-home #snow{display:block}
 .pc-more{max-height:0;overflow:hidden;font-size:13.5px;color:var(--dim);transition:max-height .5s var(--ease),margin .5s}
 .pc-row.open .pc-more{max-height:120px;margin-top:10px}
 .pc-row.neph .pc-fill{background:linear-gradient(90deg,#9a9a9a,#fff)}
-.pc-row.best{border-bottom:1px solid #3e6b5a}
+.pc-row.best{border-bottom:none}
 .pc-row.best .pc-val{font-size:30px}
 .pc-row.inf .pc-val{font-size:40px;line-height:.8;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.6)}
 .pc-row.inf .pc-fill{background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 14px rgba(34,211,238,.5)}
@@ -1216,7 +1216,7 @@ INIT.lavelinge = function(){
     $('#cmp').innerHTML = M[m].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
   }
   $$('#seg button').forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-m')); }); });
-  show('ll'); setTimeout(function(){ show('np') }, 1800);
+  show('ll');
 };
 
 INIT.materiaux = function(){

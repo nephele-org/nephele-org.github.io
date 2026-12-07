@@ -775,7 +775,7 @@ body.v-home #snow{display:block}
 .pc-more{max-height:0;overflow:hidden;font-size:13.5px;color:var(--dim);transition:max-height .5s var(--ease),margin .5s}
 .pc-row.open .pc-more{max-height:120px;margin-top:10px}
 .pc-row.neph .pc-fill{background:linear-gradient(90deg,#9a9a9a,#fff)}
-.pc-row.best{border-bottom:1px solid #3e6b5a}
+.pc-row.best{border-bottom:none}
 .pc-row.best .pc-val{font-size:30px}
 .pc-row.inf .pc-val{font-size:40px;line-height:.8;color:var(--cyan);text-shadow:0 0 18px rgba(34,211,238,.6)}
 .pc-row.inf .pc-fill{background:linear-gradient(90deg,var(--cyan2),var(--cyan));box-shadow:0 0 14px rgba(34,211,238,.5)}
@@ -1014,7 +1014,7 @@ if('onpagereveal' in window && !(window.matchMedia && matchMedia('(prefers-reduc
   <div class="timeline primary" data-timeline>
     <div class="timeline-track"><div class="timeline-track-fill"></div></div>
     <div class="timeline-item"><div class="timeline-dot"></div><div class="num">UV-C 254 nm</div><p>Rayonnement germicide : il casse l'ADN et l'ARN des microbes. Il n'atteint pas les zones à l'ombre : d'où l'ozone.</p></div>
-    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Ozone gazeux</div><p>Un gaz qui va là où la lumière ne va pas. Étude 2025 : l'ozone élimine plus de 99,99 % du staphylocoque doré, d'<i>E. coli</i> et de <i>Candida</i> sur coton et polyester.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Ozone gazeux</div><p>Un gaz qui va là où la lumière ne va pas. Étude 2025 : 25 minutes à 4,5 ppm éliminent plus de 99,99 % du staphylocoque doré, d'<i>E. coli</i> et de <i>Candida</i> sur coton et polyester.</p></div>
     <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Brume ultrasonique</div><p>Des gouttelettes de quelques microns entrent dans les fibres et dissolvent le sel, sans tremper la mousse.</p></div>
     <div class="timeline-item"><div class="timeline-dot"></div><div class="num">Séchage doux 40–45 °C</div><p>L'humidité, terrain des moisissures, s'évapore.</p></div>
   </div>
@@ -1231,7 +1231,7 @@ INIT.lavelinge = function(){
     $('#cmp').innerHTML = M[m].rows.map(function(r){ return '<div class="spec-row"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join('');
   }
   $$('#seg button').forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-m')); }); });
-  show('ll'); setTimeout(function(){ show('np') }, 1800);
+  show('ll');
 };
 
 INIT.materiaux = function(){
